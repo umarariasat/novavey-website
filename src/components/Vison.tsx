@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -163,7 +164,7 @@ export default function Vision() {
   }, [activeTab]);
 
   return (
-    <section className="relative overflow-hidden py-12 sm:py-20 px-4 sm:px-6">
+    <section className="relative overflow-hidden py-20">
       {/* =====================================================
           BACKGROUND GRID
       ===================================================== */}
@@ -189,12 +190,13 @@ export default function Vision() {
               transparent 1px
             )
           `,
-          backgroundSize: "40px 40px sm:56px sm:56px",
+          backgroundSize: "56px 56px",
         }}
       />
 
       {/* =====================================================
-          TECHNOLOGY LINE — RIGHT SIDE (Hidden on small mobile)
+          TECHNOLOGY LINE — RIGHT SIDE
+          MORE VISIBLE
       ===================================================== */}
 
       <motion.div
@@ -228,6 +230,8 @@ export default function Vision() {
           lg:block
         "
       >
+        {/* Soft blue glow */}
+
         <div
           aria-hidden="true"
           className="
@@ -238,6 +242,8 @@ export default function Vision() {
             blur-3xl
           "
         />
+
+        {/* PNG line */}
 
         <div
           className="
@@ -250,10 +256,13 @@ export default function Vision() {
           style={{
             maskImage: "url('/images/tech.png')",
             WebkitMaskImage: "url('/images/tech.png')",
+
             maskRepeat: "no-repeat",
             WebkitMaskRepeat: "no-repeat",
+
             maskPosition: "center",
             WebkitMaskPosition: "center",
+
             maskSize: "contain",
             WebkitMaskSize: "contain",
           }}
@@ -261,7 +270,8 @@ export default function Vision() {
       </motion.div>
 
       {/* =====================================================
-          TECHNOLOGY LINE — LEFT / OPPOSITE SIDE (Hidden on small mobile)
+          TECHNOLOGY LINE — LEFT / OPPOSITE SIDE
+          MORE VISIBLE
       ===================================================== */}
 
       <motion.div
@@ -298,6 +308,8 @@ export default function Vision() {
           lg:block
         "
       >
+        {/* Soft blue glow */}
+
         <div
           aria-hidden="true"
           className="
@@ -308,6 +320,8 @@ export default function Vision() {
             blur-3xl
           "
         />
+
+        {/* PNG line */}
 
         <div
           className="
@@ -320,10 +334,13 @@ export default function Vision() {
           style={{
             maskImage: "url('/images/tech.png')",
             WebkitMaskImage: "url('/images/tech.png')",
+
             maskRepeat: "no-repeat",
             WebkitMaskRepeat: "no-repeat",
+
             maskPosition: "center",
             WebkitMaskPosition: "center",
+
             maskSize: "contain",
             WebkitMaskSize: "contain",
           }}
@@ -331,7 +348,7 @@ export default function Vision() {
       </motion.div>
 
       {/* =====================================================
-          HEADER SECTION
+          HEADER
       ===================================================== */}
 
       <motion.div
@@ -345,51 +362,77 @@ export default function Vision() {
         }}
         transition={{
           duration: 0.65,
-          ease: [0.22, 1, 0.36, 1],
         }}
         viewport={{
           once: true,
         }}
-        className="relative z-10 mx-auto mb-8 sm:mb-10 max-w-4xl"
+        className="
+          relative
+          z-10
+          mx-auto
+          mb-10
+          max-w-2xl
+          text-center
+        "
       >
-        <div className="flex items-center justify-between border-b border-blue-100 pb-3 sm:pb-4">
-          <div className="flex items-center gap-2 sm:gap-3">
-            <span className="font-mono text-[9px] sm:text-[10px] font-bold tracking-[0.15em] sm:tracking-[0.18em] text-[#0052FF]">
-              [NOVAVEY_TECH]
-            </span>
+        <div
+          className="
+            mb-3
+            flex
+            items-center
+            justify-center
+            gap-2
+          "
+        >
+          <span
+            className="
+              h-1.5
+              w-1.5
+              rounded-full
+              bg-[#0052FF]
+            "
+          />
 
-            <span className="h-3.5 w-px bg-blue-200" />
-
-            <span className="font-mono text-[8px] sm:text-[10px] font-semibold uppercase tracking-[0.15em] sm:tracking-[0.18em] text-slate-400">
-              Vision & Future
-            </span>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <span className="hidden font-mono text-[9px] font-medium uppercase tracking-widest text-slate-400 sm:block">
-              2026+
-            </span>
-
-            <span className="flex items-center gap-1.5 font-mono text-[8px] sm:text-[9px] font-bold uppercase tracking-widest text-[#0052FF]">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#0052FF]" />
-              ACTIVE
-            </span>
-          </div>
+          <span
+            className="
+              font-mono
+              text-[10px]
+              font-bold
+              uppercase
+              tracking-[0.22em]
+              text-[#0052FF]
+            "
+          >
+            Vision // 2026+
+          </span>
         </div>
 
-        <div className="mt-5 sm:mt-7">
-          <h2 className="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight text-[#0A1128]">
-            We're Not Done{" "}
-            <span className="bg-gradient-to-r from-[#0052FF] via-indigo-600 to-sky-600 bg-clip-text text-transparent">
-              Building.
-            </span>
-          </h2>
+        <h2
+          className="
+            text-3xl
+            font-black
+            leading-[1.05]
+            tracking-[-0.04em]
+            text-slate-950
+            sm:text-4xl
+            md:text-5xl
+          "
+        >
+          We're Not Done Building.
+        </h2>
 
-          <p className="mt-2.5 sm:mt-3 max-w-2xl text-xs sm:text-sm md:text-base leading-relaxed text-slate-600">
-            The beginning is only the first version. We're building technology,
-            capability, connections, and opportunities for what's next.
-          </p>
-        </div>
+        <p
+          className="
+            mt-3
+            text-base
+            font-medium
+            tracking-tight
+            text-slate-400
+            sm:text-lg
+          "
+        >
+          The beginning is only the first version.
+        </p>
       </motion.div>
 
       {/* =====================================================
@@ -421,6 +464,8 @@ export default function Vision() {
           max-w-4xl
         "
       >
+        {/* Monitor shadow */}
+
         <div
           className="
             pointer-events-none
@@ -436,27 +481,33 @@ export default function Vision() {
           "
         />
 
+        {/* =====================================================
+            MONITOR FRAME
+        ===================================================== */}
+
         <div
           className="
             relative
-            rounded-2xl
-            sm:rounded-[2rem]
+            rounded-[1.7rem]
             border
             border-blue-200
             bg-blue-50/40
-            p-1
-            sm:p-2.5
+            p-1.5
             shadow-[0_25px_60px_-25px_rgba(15,23,42,0.25)]
+            sm:rounded-[2rem]
+            sm:p-2.5
           "
         >
+          {/* Screen */}
+
           <div
             className="
               overflow-hidden
-              rounded-xl
-              sm:rounded-[1.6rem]
+              rounded-[1.3rem]
               border
               border-blue-100
               bg-white
+              sm:rounded-[1.6rem]
             "
           >
             {/* =================================================
@@ -466,18 +517,29 @@ export default function Vision() {
             <div
               className="
                 flex
-                h-10
-                sm:h-12
+                h-11
                 items-center
                 justify-between
                 border-b
                 border-blue-100
-                px-3
+                px-4
+                sm:h-12
                 sm:px-6
               "
             >
-              <div className="flex items-center gap-2 sm:gap-2.5">
-                <div className="flex gap-1.5">
+              <div
+                className="
+                  flex
+                  items-center
+                  gap-2.5
+                "
+              >
+                <div
+                  className="
+                    flex
+                    gap-1.5
+                  "
+                >
                   <span className="h-2 w-2 rounded-full bg-blue-200" />
                   <span className="h-2 w-2 rounded-full bg-blue-300" />
                   <span className="h-2 w-2 rounded-full bg-blue-400" />
@@ -485,12 +547,28 @@ export default function Vision() {
 
                 <div className="h-3.5 w-px bg-blue-100" />
 
-                <span className="font-mono text-[9px] sm:text-[9px] font-bold tracking-[0.18em] text-blue-500">
+                <span
+                  className="
+                    font-mono
+                    text-[9px]
+                    font-bold
+                    tracking-[0.18em]
+                    text-blue-500
+                  "
+                >
                   NOVAVEY
                 </span>
               </div>
 
-              <span className="font-mono text-[8px] sm:text-[9px] font-medium tracking-widest text-blue-300">
+              <span
+                className="
+                  font-mono
+                  text-[9px]
+                  font-medium
+                  tracking-widest
+                  text-blue-300
+                "
+              >
                 VISION / 01
               </span>
             </div>
@@ -502,13 +580,15 @@ export default function Vision() {
             <div
               className="
                 relative
-                px-4
-                py-5
+                px-5
+                py-7
                 sm:px-8
                 sm:py-9
                 md:px-10
               "
             >
+              {/* Decorative blue glow */}
+
               <div
                 aria-hidden="true"
                 className="
@@ -528,14 +608,52 @@ export default function Vision() {
                   MAIN STATEMENT
               ================================================= */}
 
-              <div className="relative z-10 mb-6 sm:mb-7">
-                <div className="mb-2 sm:mb-3 flex items-center gap-2 font-mono text-[8px] sm:text-[9px] font-bold tracking-[0.18em] text-slate-400">
-                  <span className="text-[#0052FF]">+</span>
-                  <span>NOVAVEY / DIRECTION</span>
+              <div
+                className="
+                  relative
+                  z-10
+                  mb-7
+                "
+              >
+                <div
+                  className="
+                    mb-3
+                    flex
+                    items-center
+                    gap-2
+                    font-mono
+                    text-[9px]
+                    font-bold
+                    tracking-[0.18em]
+                    text-slate-400
+                  "
+                >
+                  <span className="text-[#0052FF]">
+                    +
+                  </span>
+
+                  <span>
+                    NOVAVEY / DIRECTION
+                  </span>
                 </div>
 
-                <div className="min-h-[48px] sm:min-h-[58px] max-w-3xl">
-                  <h3 className="text-xl sm:text-3xl md:text-4xl font-black leading-[1.12] sm:leading-[1.08] tracking-[-0.035em] text-slate-950">
+                <div
+                  className="
+                    min-h-[58px]
+                    max-w-3xl
+                  "
+                >
+                  <h3
+                    className="
+                      text-2xl
+                      font-black
+                      leading-[1.08]
+                      tracking-[-0.035em]
+                      text-slate-950
+                      sm:text-3xl
+                      md:text-4xl
+                    "
+                  >
                     {displayText}
 
                     {isTyping && (
@@ -562,34 +680,56 @@ export default function Vision() {
                 </div>
               </div>
 
-              <div className="relative z-10 mb-4 sm:mb-5 h-px w-full bg-blue-100" />
+              {/* Divider */}
+
+              <div
+                className="
+                  relative
+                  z-10
+                  mb-5
+                  h-px
+                  w-full
+                  bg-blue-100
+                "
+              />
 
               {/* =================================================
-                  PILLARS (Responsive Grid: 2 cols on mobile, 4 on desktop)
+                  PILLARS
               ================================================= */}
 
-              <div className="relative z-20 grid grid-cols-2 gap-2 sm:gap-2.5 lg:grid-cols-4">
+              <div
+                className="
+                  relative
+                  z-20
+                  grid
+                  grid-cols-2
+                  gap-2.5
+                  lg:grid-cols-4
+                "
+              >
                 {tabs.map((tab) => {
-                  const isActive = activeTab === tab.key;
+                  const isActive =
+                    activeTab === tab.key;
 
                   return (
                     <button
                       key={tab.key}
                       type="button"
-                      onClick={() => setActiveTab(tab.key)}
+                      onClick={() =>
+                        setActiveTab(tab.key)
+                      }
                       className={`
                         group
                         relative
-                        min-h-[105px]
-                        sm:min-h-[120px]
+                        min-h-[120px]
                         overflow-hidden
                         rounded-xl
                         border
-                        p-3
-                        sm:p-4
+                        p-3.5
                         text-left
                         transition-all
                         duration-300
+                        sm:p-4
                         ${
                           isActive
                             ? "border-blue-500 bg-blue-50 shadow-lg shadow-blue-500/10 ring-1 ring-blue-500/20"
@@ -597,18 +737,36 @@ export default function Vision() {
                         }
                       `}
                     >
+                      {/* Active line */}
+
                       <motion.div
                         initial={false}
                         animate={{
-                          width: isActive ? "100%" : "0%",
+                          width: isActive
+                            ? "100%"
+                            : "0%",
                         }}
                         transition={{
                           duration: 0.3,
                         }}
-                        className="absolute left-0 top-0 h-[3px] bg-[#0052FF]"
+                        className="
+                          absolute
+                          left-0
+                          top-0
+                          h-[3px]
+                          bg-[#0052FF]
+                        "
                       />
 
-                      <div className="flex items-center justify-between">
+                      {/* Number + Arrow */}
+
+                      <div
+                        className="
+                          flex
+                          items-center
+                          justify-between
+                        "
+                      >
                         <span
                           className={
                             isActive
@@ -622,15 +780,17 @@ export default function Vision() {
                         <span
                           className={
                             isActive
-                              ? "text-xs sm:text-sm text-[#0052FF]"
-                              : "text-xs sm:text-sm text-blue-400 transition-transform group-hover:translate-x-1"
+                              ? "text-sm text-[#0052FF]"
+                              : "text-sm text-blue-400 transition-transform group-hover:translate-x-1"
                           }
                         >
                           →
                         </span>
                       </div>
 
-                      <div className="mt-3 sm:mt-5">
+                      {/* Title + Label */}
+
+                      <div className="mt-5">
                         <div
                           className={
                             isActive
@@ -644,8 +804,8 @@ export default function Vision() {
                         <div
                           className={
                             isActive
-                              ? "mt-0.5 sm:mt-1 text-[9px] sm:text-[10px] font-medium text-blue-500"
-                              : "mt-0.5 sm:mt-1 text-[9px] sm:text-[10px] font-medium text-blue-400"
+                              ? "mt-1 text-[10px] font-medium text-blue-500"
+                              : "mt-1 text-[10px] font-medium text-blue-400"
                           }
                         >
                           {tab.label}
@@ -681,54 +841,113 @@ export default function Vision() {
                   className="
                     relative
                     z-10
-                    mt-4
-                    sm:mt-5
+                    mt-5
                     border-t
                     border-blue-100
-                    pt-4
-                    sm:pt-5
+                    pt-5
                   "
                 >
-                  <div className="grid gap-4 sm:gap-5 md:grid-cols-[1fr_auto] md:items-end">
-                    <div className="max-w-xl">
-                      <div className="mb-1.5 flex items-center gap-2">
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#0052FF]" />
+                  <div
+                    className="
+                      grid
+                      gap-5
+                      md:grid-cols-[1fr_auto]
+                      md:items-end
+                    "
+                  >
+                    {/* Description */}
 
-                        <span className="font-mono text-[8px] sm:text-[9px] font-bold uppercase tracking-[0.16em] text-[#0052FF]">
-                          {current.number} / {current.title}
+                    <div className="max-w-xl">
+                      <div
+                        className="
+                          mb-1.5
+                          flex
+                          items-center
+                          gap-2
+                        "
+                      >
+                        <span
+                          className="
+                            h-1.5
+                            w-1.5
+                            rounded-full
+                            bg-[#0052FF]
+                          "
+                        />
+
+                        <span
+                          className="
+                            font-mono
+                            text-[9px]
+                            font-bold
+                            uppercase
+                            tracking-[0.16em]
+                            text-[#0052FF]
+                          "
+                        >
+                          {current.number} /{" "}
+                          {current.title}
                         </span>
                       </div>
 
-                      <h4 className="text-sm sm:text-base md:text-lg font-black tracking-tight text-slate-950">
+                      <h4
+                        className="
+                          text-base
+                          font-black
+                          tracking-tight
+                          text-slate-950
+                          sm:text-lg
+                        "
+                      >
                         {current.subtitle}
                       </h4>
 
-                      <p className="mt-1.5 sm:mt-2 text-xs leading-5 sm:leading-6 text-slate-500 sm:text-sm">
+                      <p
+                        className="
+                          mt-2
+                          text-xs
+                          leading-6
+                          text-slate-500
+                          sm:text-sm
+                        "
+                      >
                         {current.description}
                       </p>
                     </div>
 
-                    <div className="flex flex-wrap gap-1.5 md:max-w-[260px] md:justify-end">
-                      {current.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="
-                            rounded-full
-                            border
-                            border-blue-200
-                            bg-blue-50
-                            px-2 sm:px-2.5
-                            py-0.5 sm:py-1
-                            font-mono
-                            text-[8px]
-                            font-bold
-                            tracking-wider
-                            text-blue-600
-                          "
-                        >
-                          {tag}
-                        </span>
-                      ))}
+                    {/* Tags */}
+
+                    <div
+                      className="
+                        flex
+                        flex-wrap
+                        gap-1.5
+                        md:max-w-[260px]
+                        md:justify-end
+                      "
+                    >
+                      {current.tags.map(
+                        (tag) => (
+                          <span
+                            key={tag}
+                            className="
+                              rounded-full
+                              border
+                              border-blue-200
+                              bg-blue-50
+                              px-2.5
+                              py-1
+                              font-mono
+                              text-[8px]
+                              font-bold
+                              tracking-wider
+                              text-blue-600
+                            "
+                          >
+                            {tag}
+                          </span>
+                        )
+                      )}
                     </div>
                   </div>
                 </motion.div>
@@ -746,18 +965,45 @@ export default function Vision() {
                 justify-between
                 border-t
                 border-blue-100
-                px-3
+                px-4
+                py-2.5
                 sm:px-6
-                py-2
-                sm:py-2.5
               "
             >
-              <span className="font-mono text-[7px] sm:text-[8px] font-medium tracking-widest text-blue-300">
+              <span
+                className="
+                  font-mono
+                  text-[8px]
+                  font-medium
+                  tracking-widest
+                  text-blue-300
+                "
+              >
                 NOVAVEY / FUTURE SYSTEM
               </span>
 
-              <span className="flex items-center gap-1.5 font-mono text-[7px] sm:text-[8px] font-bold tracking-widest text-[#0052FF]">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#0052FF]" />
+              <span
+                className="
+                  flex
+                  items-center
+                  gap-1.5
+                  font-mono
+                  text-[8px]
+                  font-bold
+                  tracking-widest
+                  text-[#0052FF]
+                "
+              >
+                <span
+                  className="
+                    h-1.5
+                    w-1.5
+                    animate-pulse
+                    rounded-full
+                    bg-[#0052FF]
+                  "
+                />
+
                 IN PROGRESS
               </span>
             </div>
@@ -765,12 +1011,41 @@ export default function Vision() {
         </div>
 
         {/* =====================================================
-            MONITOR STAND (Hidden or scaled down on very small screens if necessary)
+            MONITOR STAND
         ===================================================== */}
 
-        <div className="relative z-0 flex flex-col items-center">
-          <div className="h-7 sm:h-9 w-12 sm:w-16 bg-gradient-to-b from-blue-100 to-blue-200 shadow-sm" />
-          <div className="h-2 w-24 sm:w-32 md:w-44 rounded-full bg-blue-300 shadow-[0_5px_15px_-5px_rgba(37,99,235,0.35)]" />
+        <div
+          className="
+            relative
+            z-0
+            flex
+            flex-col
+            items-center
+          "
+        >
+          <div
+            className="
+              h-9
+              w-16
+              bg-gradient-to-b
+              from-blue-100
+              to-blue-200
+              shadow-sm
+              sm:h-11
+              sm:w-20
+            "
+          />
+
+          <div
+            className="
+              h-2
+              w-32
+              rounded-full
+              bg-blue-300
+              shadow-[0_5px_15px_-5px_rgba(37,99,235,0.35)]
+              sm:w-44
+            "
+          />
         </div>
       </motion.div>
 
@@ -797,22 +1072,46 @@ export default function Vision() {
           relative
           z-10
           mx-auto
-          mt-8
-          sm:mt-10
+          mt-10
           max-w-2xl
           text-center
-          px-2
         "
       >
-        <p className="text-base sm:text-lg md:text-xl font-black tracking-tight text-slate-800">
+        <p
+          className="
+            text-lg
+            font-black
+            tracking-tight
+            text-slate-800
+            sm:text-xl
+          "
+        >
           The roadmap is bigger than the beginning.
         </p>
 
-        <p className="mt-1 text-xs font-medium text-slate-400 sm:text-sm">
-          And we're building toward it, one system at a time.
+        <p
+          className="
+            mt-1.5
+            text-xs
+            font-medium
+            text-slate-400
+            sm:text-sm
+          "
+        >
+          And we're building toward it, one
+          system at a time.
         </p>
 
-        <div className="mx-auto mt-3 sm:mt-4 h-1 w-8 sm:w-9 rounded-full bg-[#0052FF]" />
+        <div
+          className="
+            mx-auto
+            mt-4
+            h-1
+            w-9
+            rounded-full
+            bg-[#0052FF]
+          "
+        />
       </motion.div>
     </section>
   );
