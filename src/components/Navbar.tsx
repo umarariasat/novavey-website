@@ -18,16 +18,15 @@ export default function Navbar() {
     restDelta: 0.001,
   });
 
-  const links = [
-    { label: "Home", href: "#home", number: "01" },
-    { label: "Our Story", href: "#our-story", number: "02" },
-    { label: "Services", href: "#services", number: "03" },
-    { label: "Academy", href: "#courses", number: "04" },
-    // { label: "Work", href: "#work", number: "05" },
-    { label: "Founders", href: "#founders", number: "05" },
-    { label: "Contact", href: "#contact", number: "06" },
-  ];
-
+const links = [
+  { label: "Home", href: "#home", number: "01" },
+  { label: "Our Story", href: "#our-story", number: "02" },
+  { label: "Services", href: "#services", number: "03" },
+  { label: "Academy", href: "#courses", number: "04" },
+  { label: "Vision", href: "#vision", number: "05" },
+  { label: "Founders", href: "#founders", number: "06" },
+  { label: "Contact", href: "#contact", number: "07" },
+];
   // Body Scroll Locking & ESC to close
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {

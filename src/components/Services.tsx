@@ -4,16 +4,10 @@ import { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  ArrowRight,
   Terminal,
   Cpu,
   Database,
   CloudRain,
-  Layers,
-  ShieldCheck,
-  Menu,
-  X,
-  ChevronRight,
 } from "lucide-react";
 
 type ServiceDetail = {
@@ -114,276 +108,459 @@ export default function Services() {
 
       <div className="relative z-20 mx-auto max-w-7xl px-6 lg:px-8">
         
-        {/* ================= SECTION HEADER ================= */}
+
+{/* ================= SECTION HEADER ================= */}
+<motion.div
+  initial={{ opacity: 0, y: 30 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  transition={{ duration: 0.8 }}
+  viewport={{ once: true }}
+  className="mx-auto mb-8 max-w-3xl space-y-3 text-center sm:mb-10"
+>
+  {/* System Status Label */}
+  <motion.div
+    initial={{ opacity: 0, y: 20 }}
+    animate={{ opacity: 1, y: 0 }}
+    transition={{ delay: 0.1, duration: 0.6 }}
+    className="mx-auto inline-flex w-fit items-center gap-2 rounded-md border-l-2 border-[#0052FF] bg-blue-50/80 py-1 pl-3 pr-3.5 font-mono text-xs font-bold uppercase tracking-wider text-[#0A1128]"
+  >
+    <span className="text-[10px] text-[#0052FF]">[SYS_OK]</span>
+    <span>NOVAVEY_TECH_HOUSE</span>
+  </motion.div>
+
+  {/* Main Heading */}
+  <h2 className="mt-3 text-3xl font-black leading-[1.1] tracking-tight text-[#0A1128] sm:text-4xl md:text-5xl">
+    We engineer what{" "}
+    <span className="bg-gradient-to-r from-[#0052FF] via-indigo-600 to-sky-600 bg-clip-text text-transparent">
+      comes next.
+    </span>
+  </h2>
+
+  {/* Description */}
+  <p className="mx-auto mt-2 max-w-2xl text-xs leading-relaxed text-slate-600 sm:text-sm md:text-base">
+    Web platforms, intelligent systems, mobile products, and infrastructure —
+    designed to work together from the start.
+  </p>
+</motion.div>
+
+
+{/* =========================================================
+    SERVICE EXPERIENCE
+    ========================================================= */}
+<div className="relative">
+
+
+  {/* =========================================================
+      AI FACE — RIGHT AMBIENT INTELLIGENCE VISUAL
+      Desktop only
+      ========================================================= */}
+  <div
+    className="
+      pointer-events-none
+      absolute
+      right-[-220px]
+      top-[40px]
+      z-0
+      hidden
+      h-[620px]
+      w-[620px]
+      items-center
+      justify-center
+      lg:flex
+      xl:right-[-260px]
+      xl:h-[720px]
+      xl:w-[720px]
+    "
+  >
+
+    {/* ================= AMBIENT GLOW ================= */}
+    <div className="absolute inset-[-100px] rounded-full bg-blue-500/[0.07] blur-[130px]" />
+
+    <div className="absolute inset-[-30px] rounded-full bg-gradient-to-br from-blue-500/[0.09] via-indigo-500/[0.05] to-sky-400/[0.03] blur-[70px]" />
+
+
+    {/* ================= OUTER TECHNICAL ORBIT ================= */}
+    <motion.div
+      animate={{ rotate: 360 }}
+      transition={{
+        duration: 55,
+        repeat: Infinity,
+        ease: "linear",
+      }}
+      className="
+        absolute
+        inset-[20px]
+        rounded-full
+        border
+        border-blue-500/[0.12]
+      "
+    />
+
+
+    {/* ================= DASHED INNER ORBIT ================= */}
+    <motion.div
+      animate={{ rotate: -360 }}
+      transition={{
+        duration: 80,
+        repeat: Infinity,
+        ease: "linear",
+      }}
+      className="
+        absolute
+        inset-[70px]
+        rounded-full
+        border
+        border-dashed
+        border-indigo-500/[0.14]
+      "
+    />
+
+
+    {/* ================= THIRD SUBTLE ORBIT ================= */}
+    <motion.div
+      animate={{ rotate: 360 }}
+      transition={{
+        duration: 100,
+        repeat: Infinity,
+        ease: "linear",
+      }}
+      className="
+        absolute
+        inset-[120px]
+        rounded-full
+        border
+        border-sky-500/[0.08]
+      "
+    />
+
+
+    {/* =========================================================
+        AI FACE
+        ========================================================= */}
+    <motion.div
+      animate={{
+        y: [0, -10, 0],
+        scale: [1, 1.025, 1],
+      }}
+      transition={{
+        duration: 8,
+        repeat: Infinity,
+        ease: "easeInOut",
+      }}
+      className="
+        absolute
+        inset-[-80px]
+        z-10
+        flex
+        items-center
+        justify-center
+      "
+    >
+      <Image
+        src="/images/ai-face.png"
+        alt="NovaVey AI Intelligence"
+        width={1200}
+        height={1200}
+        priority
+        className="
+          h-full
+          w-full
+          object-contain
+          opacity-[0.45]
+          contrast-125
+          brightness-95
+        "
+      />
+    </motion.div>
+
+
+    {/* ================= FACE GLOW ================= */}
+    <div
+      className="
+        absolute
+        inset-[140px]
+        rounded-full
+        bg-blue-500/[0.06]
+        blur-[90px]
+      "
+    />
+
+
+    {/* ================= DATA POINT 01 ================= */}
+    <motion.div
+      animate={{
+        opacity: [0.3, 1, 0.3],
+        scale: [0.8, 1.2, 0.8],
+      }}
+      transition={{
+        duration: 2.5,
+        repeat: Infinity,
+        ease: "easeInOut",
+      }}
+      className="
+        absolute
+        left-[12%]
+        top-[25%]
+        h-2
+        w-2
+        rounded-full
+        bg-blue-500
+        shadow-[0_0_18px_rgba(37,99,235,0.9)]
+      "
+    />
+
+
+    {/* ================= DATA POINT 02 ================= */}
+    <motion.div
+      animate={{
+        opacity: [0.2, 1, 0.2],
+        scale: [0.8, 1.3, 0.8],
+      }}
+      transition={{
+        duration: 3,
+        repeat: Infinity,
+        ease: "easeInOut",
+        delay: 0.8,
+      }}
+      className="
+        absolute
+        bottom-[25%]
+        right-[10%]
+        h-2
+        w-2
+        rounded-full
+        bg-indigo-500
+        shadow-[0_0_18px_rgba(79,70,229,0.9)]
+      "
+    />
+
+
+    {/* ================= DATA POINT 03 ================= */}
+    <motion.div
+      animate={{
+        opacity: [0.2, 0.9, 0.2],
+      }}
+      transition={{
+        duration: 3.5,
+        repeat: Infinity,
+        ease: "easeInOut",
+        delay: 1.2,
+      }}
+      className="
+        absolute
+        right-[5%]
+        top-[48%]
+        h-1.5
+        w-1.5
+        rounded-full
+        bg-sky-400
+        shadow-[0_0_12px_rgba(56,189,248,0.8)]
+      "
+    />
+
+
+    {/* ================= DATA POINT 04 ================= */}
+    <motion.div
+      animate={{
+        opacity: [0.2, 0.8, 0.2],
+      }}
+      transition={{
+        duration: 4,
+        repeat: Infinity,
+        ease: "easeInOut",
+        delay: 0.5,
+      }}
+      className="
+        absolute
+        bottom-[18%]
+        left-[18%]
+        h-1.5
+        w-1.5
+        rounded-full
+        bg-blue-400
+      "
+    />
+
+  </div>
+
+
+  {/* =========================================================
+      SERVICE LIST
+      Left side on desktop
+      Full width on mobile
+      ========================================================= */}
+  <div className="relative z-20 max-w-5xl border-t border-slate-200 lg:pr-72">
+
+    {services.map((srv) => {
+      const isActive = activeService.num === srv.num;
+
+      return (
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="text-center max-w-3xl mx-auto space-y-4 mb-20"
+          key={srv.num}
+          onMouseEnter={() => setActiveService(srv)}
+          onClick={() => setActiveService(srv)}
+          initial={false}
+          className={`group relative cursor-pointer border-b transition-all duration-300 ${
+            isActive
+              ? "border-blue-600 bg-blue-50/20 pl-3 sm:pl-4"
+              : "border-slate-200 pl-0 hover:border-slate-300"
+          }`}
         >
-          {/* System Status Label */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1, duration: 0.6 }}
-            className="inline-flex w-fit items-center gap-2 rounded-md bg-blue-50/80 border-l-2 border-[#0052FF] py-1 pl-3 pr-3.5 text-xs font-mono font-bold tracking-wider text-[#0A1128] uppercase mx-auto"
+
+          {/* ================= SERVICE HEADER ================= */}
+          <div
+            className="
+              flex
+              flex-col
+              justify-between
+              gap-2
+              py-5
+              sm:flex-row
+              sm:items-baseline
+              sm:gap-4
+              sm:py-7
+            "
           >
-            <span className="text-[10px] text-[#0052FF]">[SYS_OK]</span>
-            <span>NOVAVEY_TECH_HOUSE</span>
-          </motion.div>
 
-          {/* Main Heading */}
-          <h2 className="mt-4 text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-[#0A1128] leading-[1.1]">
-            We engineer what{" "}
-            <span className="bg-gradient-to-r from-[#0052FF] via-indigo-600 to-sky-600 bg-clip-text text-transparent">
-              comes next.
-            </span>
-          </h2>
+            <div className="flex min-w-0 items-baseline gap-3 sm:gap-6">
 
-          {/* Description */}
-          <p className="mt-3 text-xs sm:text-sm md:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            Web platforms, intelligent systems, mobile products, and infrastructure —
-            designed to work together from the start.
-          </p>
-        </motion.div>
- 
-        {/* ================= SERVICE EXPERIENCE ================= */}
-        <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mb-36">
+              {/* Number */}
+              <span
+                className={`shrink-0 font-mono text-[10px] font-bold tracking-wider sm:text-xs ${
+                  isActive
+                    ? "text-blue-600"
+                    : "text-slate-400"
+                }`}
+              >
+                {srv.num}
+              </span>
 
-          {/* ================= AI FACE — LARGE AMBIENT INTELLIGENCE VISUAL ================= */}
-          <div className="block lg:absolute lg:right-[-12%] lg:top-[-8%] w-[280px] h-[280px] sm:w-[350px] sm:h-[350px] lg:w-[700px] lg:h-[700px] mx-auto lg:mx-0 my-8 lg:my-0 pointer-events-none z-0">
-            {/* Large ambient glow */}
-            <div className="absolute inset-[-120px] rounded-full bg-blue-500/[0.08] blur-[140px]" />
-            <div className="absolute inset-[-40px] rounded-full bg-gradient-to-br from-blue-500/[0.10] via-indigo-500/[0.05] to-sky-400/[0.04] blur-[70px]" />
 
-            {/* Outer technical orbit */}
-            <motion.div
-              animate={{ rotate: 360 }}
-              transition={{
-                duration: 55,
-                repeat: Infinity,
-                ease: "linear",
-              }}
-              className="absolute inset-[10px] rounded-full border border-blue-500/[0.12]"
-            />
+              {/* Title */}
+              <h3
+                className={`text-lg font-extrabold leading-tight tracking-tight transition-all duration-300 sm:text-2xl md:text-3xl ${
+                  isActive
+                    ? "translate-x-1 text-[#0A1128] sm:translate-x-2"
+                    : "text-slate-500 group-hover:text-slate-900"
+                }`}
+              >
+                {srv.title}
+              </h3>
 
-            {/* Dashed inner orbit */}
-            <motion.div
-              animate={{ rotate: -360 }}
-              transition={{
-                duration: 80,
-                repeat: Infinity,
-                ease: "linear",
-              }}
-              className="absolute inset-[55px] rounded-full border border-dashed border-indigo-500/[0.14]"
-            />
-
-            {/* Third subtle orbit */}
-            <motion.div
-              animate={{ rotate: 360 }}
-              transition={{
-                duration: 100,
-                repeat: Infinity,
-                ease: "linear",
-              }}
-              className="absolute inset-[105px] rounded-full border border-sky-500/[0.08]"
-            />
-
-            {/* ================= AI FACE ================= */}
-            <motion.div
-              animate={{
-                y: [0, -10, 0],
-                scale: [1, 1.025, 1],
-              }}
-              transition={{
-                duration: 8,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              className="absolute inset-[5px] flex items-center justify-center"
-            >
-              <Image
-                src="/images/ai-face.png"
-                alt="NovaVey AI Intelligence"
-                width={800}
-                height={800}
-                priority
-                className="w-full h-full object-contain opacity-[0.52] contrast-125 brightness-95"
-              />
-            </motion.div>
-
-            {/* Face glow */}
-            <div className="absolute inset-[100px] rounded-full bg-blue-500/[0.06] blur-[90px]" />
-
-            {/* ================= DATA POINTS ================= */}
-            <motion.div
-              animate={{
-                opacity: [0.3, 1, 0.3],
-                scale: [0.8, 1.2, 0.8],
-              }}
-              transition={{
-                duration: 2.5,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              className="absolute top-[22%] left-[8%] h-2 w-2 rounded-full bg-blue-500 shadow-[0_0_18px_rgba(37,99,235,0.9)]"
-            />
-
-            <motion.div
-              animate={{
-                opacity: [0.2, 1, 0.2],
-                scale: [0.8, 1.3, 0.8],
-              }}
-              transition={{
-                duration: 3,
-                repeat: Infinity,
-                ease: "easeInOut",
-                delay: 0.8,
-              }}
-              className="absolute bottom-[25%] right-[7%] h-2 w-2 rounded-full bg-indigo-500 shadow-[0_0_18px_rgba(79,70,229,0.9)]"
-            />
-
-            <motion.div
-              animate={{
-                opacity: [0.2, 0.9, 0.2],
-              }}
-              transition={{
-                duration: 3.5,
-                repeat: Infinity,
-                ease: "easeInOut",
-                delay: 1.2,
-              }}
-              className="absolute top-[48%] right-[1%] h-1.5 w-1.5 rounded-full bg-sky-400 shadow-[0_0_12px_rgba(56,189,248,0.8)]"
-            />
-
-            <motion.div
-              animate={{
-                opacity: [0.2, 0.8, 0.2],
-              }}
-              transition={{
-                duration: 4,
-                repeat: Infinity,
-                ease: "easeInOut",
-                delay: 0.5,
-              }}
-              className="absolute bottom-[18%] left-[18%] h-1.5 w-1.5 rounded-full bg-blue-400"
-            />
-          </div>
-
-          {/* ================= SERVICE LIST ================= */}
-          <div className="lg:col-span-8 relative z-10">
-            <div className="border-t border-slate-200">
-              {services.map((srv) => {
-                const isActive = activeService.num === srv.num;
-
-                return (
-                  <motion.div
-                    key={srv.num}
-                    onMouseEnter={() => setActiveService(srv)}
-                    onClick={() => setActiveService(srv)}
-                    initial={false}
-                    className={`group relative cursor-pointer border-b transition-all duration-300 ${
-                      isActive
-                        ? "border-blue-600 bg-blue-50/20 pl-4"
-                        : "border-slate-200 pl-0 hover:border-slate-300"
-                    }`}
-                  >
-                    {/* Service header */}
-                    <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 py-8">
-                      <div className="flex items-baseline gap-6">
-                        <span
-                          className={`font-mono text-xs font-bold tracking-wider transition-colors ${
-                            isActive ? "text-blue-600" : "text-slate-400"
-                          }`}
-                        >
-                          {srv.num}
-                        </span>
-
-                        <h3
-                          className={`text-2xl sm:text-3xl font-extrabold tracking-tight transition-all duration-300 ${
-                            isActive
-                              ? "text-[#0A1128] translate-x-2"
-                              : "text-slate-500 group-hover:text-slate-900"
-                          }`}
-                        >
-                          {srv.title}
-                        </h3>
-                      </div>
-
-                      <div className="flex items-center gap-3">
-                        <span
-                          className={`font-mono text-[9px] uppercase tracking-widest transition-colors ${
-                            isActive ? "text-blue-600" : "text-slate-400"
-                          }`}
-                        >
-                          {srv.category}
-                        </span>
-
-                        {isActive && (
-                          <span className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-widest text-emerald-500">
-                            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                            ACTIVE
-                          </span>
-                        )}
-                      </div>
-                    </div>
-
-                    {/* Expanded information */}
-                    <AnimatePresence initial={false}>
-                      {isActive && (
-                        <motion.div
-                          initial={{
-                            opacity: 0,
-                            height: 0,
-                            y: -8,
-                          }}
-                          animate={{
-                            opacity: 1,
-                            height: "auto",
-                            y: 0,
-                          }}
-                          exit={{
-                            opacity: 0,
-                            height: 0,
-                            y: -8,
-                          }}
-                          transition={{
-                            duration: 0.35,
-                            ease: "easeOut",
-                          }}
-                          className="overflow-hidden"
-                        >
-                          <div className="pb-8 pl-12 pr-4">
-                            <p className="max-w-2xl text-sm sm:text-base text-slate-600 font-light leading-relaxed mb-5">
-                              {srv.desc}
-                            </p>
-
-                            {/* Stack */}
-                            <div className="flex flex-wrap items-center gap-2">
-                              <span className="mr-1 font-mono text-[9px] uppercase tracking-widest text-slate-400">
-                                STACK
-                              </span>
-
-                              {srv.stack?.map((tech) => (
-                                <span
-                                  key={tech}
-                                  className="rounded-md border border-blue-100 bg-blue-50/70 px-2.5 py-1 font-mono text-[10px] font-medium text-blue-700"
-                                >
-                                  {tech}
-                                </span>
-                              ))}
-                            </div>
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </motion.div>
-                );
-              })}
             </div>
+
+
+            {/* ================= CATEGORY ================= */}
+            <div className="flex items-center gap-2 pl-7 sm:gap-3 sm:pl-0">
+
+              <span
+                className={`font-mono text-[8px] uppercase tracking-widest transition-colors sm:text-[9px] ${
+                  isActive
+                    ? "text-blue-600"
+                    : "text-slate-400"
+                }`}
+              >
+                {srv.category}
+              </span>
+
+
+              {isActive && (
+                <span className="flex items-center gap-1.5 font-mono text-[8px] uppercase tracking-widest text-emerald-500 sm:text-[9px]">
+
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
+
+                  ACTIVE
+
+                </span>
+              )}
+
+            </div>
+
           </div>
-        </div>
+
+
+          {/* =================================================
+              EXPANDED SERVICE INFORMATION
+              ================================================= */}
+          <AnimatePresence initial={false}>
+
+            {isActive && (
+              <motion.div
+                initial={{
+                  opacity: 0,
+                  height: 0,
+                  y: -8,
+                }}
+                animate={{
+                  opacity: 1,
+                  height: "auto",
+                  y: 0,
+                }}
+                exit={{
+                  opacity: 0,
+                  height: 0,
+                  y: -8,
+                }}
+                transition={{
+                  duration: 0.35,
+                  ease: "easeOut",
+                }}
+                className="overflow-hidden"
+              >
+
+                <div className="pb-5 pl-7 pr-3 sm:pb-7 sm:pl-12 sm:pr-4">
+
+                  {/* Description */}
+                  <p className="mb-4 max-w-2xl text-xs font-light leading-5 text-slate-600 sm:mb-5 sm:text-base sm:leading-relaxed">
+                    {srv.desc}
+                  </p>
+
+
+                  {/* ================= STACK ================= */}
+                  <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+
+                    <span className="mr-1 font-mono text-[8px] uppercase tracking-widest text-slate-400 sm:text-[9px]">
+                      STACK
+                    </span>
+
+                    {srv.stack?.map((tech) => (
+                      <span
+                        key={tech}
+                        className="
+                          rounded-md
+                          border
+                          border-blue-100
+                          bg-blue-50/70
+                          px-2
+                          py-1
+                          font-mono
+                          text-[9px]
+                          font-medium
+                          text-blue-700
+                          sm:px-2.5
+                          sm:text-[10px]
+                        "
+                      >
+                        {tech}
+                      </span>
+                    ))}
+
+                  </div>
+
+                </div>
+
+              </motion.div>
+            )}
+
+          </AnimatePresence>
+
+        </motion.div>
+      );
+    })}
+
+  </div>
+
+</div>
 
         {/* ================= SYSTEM ARCHITECTURE ================= */}
         <motion.div
@@ -391,7 +568,7 @@ export default function Services() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="mb-32 py-20 border-t border-b border-slate-200 relative overflow-hidden"
+className="mb-12 py-12 border-t border-b border-slate-200 relative overflow-hidden"
         >
           {/* Subtle blueprint background */}
           <div
@@ -725,144 +902,413 @@ export default function Services() {
                       </div>
                     </motion.div>
                   </div>
+
+                  {/* Bottom Map Info */}
+                  <div className="relative z-10 mt-7 flex items-center justify-between border-t border-slate-200 pt-4">
+                    <span className="font-mono text-[9px] text-slate-400">
+                      STACK: FULL-STACK & CLOUD INTEGRATED
+                    </span>
+                    <span className="font-mono text-[9px] font-bold text-blue-600">
+                      SECURE & SCALABLE
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </motion.div>
 
-        {/* ================= INTERACTIVE PROCESS CONSOLE ================= */}
-        <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="mb-24"
-        >
-          {/* Header */}
-          <div className="flex items-end justify-between mb-8">
-            <div className="space-y-3">
-              <div className="inline-flex items-center gap-2 rounded-md bg-blue-50/80 border-l-2 border-[#0052FF] py-1 pl-3 pr-3.5 text-[10px] font-mono font-bold tracking-wider text-[#0A1128] uppercase">
-                <span className="text-[#0052FF]">[FLOW]</span>
-                <span>NOVAVEY_PROCESS</span>
-              </div>
+       {/* ================= DELIVERY PROCESS ================= */}
+<motion.div
+  initial={{ opacity: 0, y: 30 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  viewport={{ once: true, amount: 0.15 }}
+  transition={{ duration: 0.8 }}
+  className="relative mx-auto w-full max-w-6xl overflow-hidden"
+>
+  {/* =========================================================
+      ATTRACTIVE TECHNICAL BACKGROUND
+      ========================================================= */}
 
-              <h3 className="text-2xl sm:text-3xl font-black tracking-tight text-[#0A1128]">
-                From idea to reality.
-              </h3>
-            </div>
+  {/* Blueprint Grid */}
+  <div
+    className="pointer-events-none absolute inset-0 opacity-[0.45]"
+    style={{
+      backgroundImage: `
+        linear-gradient(rgba(37,99,235,0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(37,99,235,0.055) 1px, transparent 1px)
+      `,
+      backgroundSize: "36px 36px",
+    }}
+  />
 
-            <span className="hidden md:block font-mono text-[10px] text-slate-400">
-              PROCESS::ACTIVE
-            </span>
-          </div>
+  {/* Fine Dot Grid */}
+  <div
+    className="pointer-events-none absolute inset-0 opacity-[0.3]"
+    style={{
+      backgroundImage:
+        "radial-gradient(rgba(37,99,235,0.18) 0.7px, transparent 0.7px)",
+      backgroundSize: "18px 18px",
+    }}
+  />
 
-          {/* Console */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm">
-            {/* Left Navigation */}
-            <div className="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-slate-200 bg-slate-50/60 p-3">
-              <div className="space-y-1">
-                {processSteps.map((step, index) => {
-                  const isActive = activeProcess === index;
+  {/* Central Blue Glow */}
+  <div
+    className="
+      pointer-events-none
+      absolute
+      left-1/2
+      top-[35%]
+      h-[420px]
+      w-[420px]
+      -translate-x-1/2
+      -translate-y-1/2
+      rounded-full
+      bg-blue-500/[0.07]
+      blur-[120px]
+      sm:h-[600px]
+      sm:w-[600px]
+    "
+  />
 
-                  return (
-                    <button
-                      key={step.title}
-                      onClick={() => setActiveProcess(index)}
-                      onMouseEnter={() => setActiveProcess(index)}
-                      className={`relative w-full text-left px-4 py-4 rounded-xl transition-all duration-300 ${
-                        isActive
-                          ? "bg-slate-900 text-white shadow-md"
-                          : "text-slate-500 hover:bg-white hover:text-slate-900"
-                      }`}
-                    >
-                      <div className="flex items-center gap-4">
-                        <span
-                          className={`font-mono text-[10px] font-bold ${
-                            isActive ? "text-blue-400" : "text-slate-400"
-                          }`}
-                        >
-                          {step.num}
-                        </span>
+  {/* Left Indigo Glow */}
+  <div
+    className="
+      pointer-events-none
+      absolute
+      -left-[180px]
+      top-[20%]
+      h-[400px]
+      w-[400px]
+      rounded-full
+      bg-indigo-500/[0.045]
+      blur-[110px]
+    "
+  />
 
-                        <span className="font-mono text-xs font-bold tracking-wider">
-                          {step.title}
-                        </span>
+  {/* Right Sky Glow */}
+  <div
+    className="
+      pointer-events-none
+      absolute
+      -right-[180px]
+      bottom-[10%]
+      h-[400px]
+      w-[400px]
+      rounded-full
+      bg-sky-400/[0.05]
+      blur-[120px]
+    "
+  />
 
-                        {isActive && (
-                          <motion.span
-                            layoutId="active-dot"
-                            className="ml-auto w-1.5 h-1.5 rounded-full bg-blue-400 shadow-[0_0_10px_rgba(59,130,246,0.8)]"
-                          />
-                        )}
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+  {/* =========================================================
+      ARCHITECTURAL FRAME
+      ========================================================= */}
 
-            {/* Right Detail Panel */}
-            <div className="lg:col-span-8 relative min-h-[250px] p-7 sm:p-10 overflow-hidden">
-              {/* Background Grid */}
-              <div
-                className="absolute inset-0 opacity-[0.35] pointer-events-none"
-                style={{
-                  backgroundImage:
-                    "linear-gradient(rgba(37,99,235,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(37,99,235,0.06) 1px, transparent 1px)",
-                  backgroundSize: "32px 32px",
-                }}
+  <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-200 to-transparent" />
+
+  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-blue-100 to-transparent" />
+
+  {/* Vertical technical lines */}
+  <div className="pointer-events-none absolute left-[8%] top-0 hidden h-full w-px bg-blue-100/50 lg:block" />
+  <div className="pointer-events-none absolute right-[8%] top-0 hidden h-full w-px bg-blue-100/50 lg:block" />
+
+  {/* Corner markers */}
+  <div className="pointer-events-none absolute left-0 top-0 h-8 w-8 border-l border-t border-blue-300/50" />
+  <div className="pointer-events-none absolute right-0 top-0 h-8 w-8 border-r border-t border-blue-300/50" />
+  <div className="pointer-events-none absolute bottom-0 left-0 h-8 w-8 border-b border-l border-blue-300/50" />
+  <div className="pointer-events-none absolute bottom-0 right-0 h-8 w-8 border-b border-r border-blue-300/50" />
+
+  {/* =========================================================
+      CONTENT
+      ========================================================= */}
+
+  <div className="relative z-10 px-1 py-8 sm:px-3 sm:py-10 md:py-12">
+
+    {/* ================= HEADER ================= */}
+    <div className="mx-auto mb-8 max-w-2xl text-center sm:mb-10 md:mb-12">
+
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5 }}
+        className="mb-3 inline-flex items-center gap-2"
+      >
+        <span className="font-mono text-[9px] font-bold tracking-[0.18em] text-blue-600 sm:text-[10px]">
+          [DELIVERY_METHODOLOGY]
+        </span>
+
+        <span className="hidden h-px w-6 bg-blue-200 sm:block" />
+
+        <span className="hidden font-mono text-[8px] tracking-widest text-slate-400 sm:block">
+          NOVAVEY PROCESS
+        </span>
+      </motion.div>
+
+      <h3 className="text-2xl font-black tracking-[-0.035em] text-[#0A1128] sm:text-3xl md:text-4xl">
+        How we build{" "}
+        <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-500 bg-clip-text text-transparent">
+          together.
+        </span>
+      </h3>
+
+      <p className="mx-auto mt-2 max-w-xl px-3 text-[11px] font-light leading-relaxed text-slate-500 sm:mt-3 sm:px-0 sm:text-sm">
+        A clear, predictable process from your initial idea to deployment
+        and ongoing growth.
+      </p>
+    </div>
+
+    {/* ================= PROCESS GRID ================= */}
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4 lg:gap-5">
+      {processSteps.map((step, idx) => {
+        const isCurrent = activeProcess === idx;
+
+        return (
+          <motion.div
+            key={step.num}
+            onMouseEnter={() => setActiveProcess(idx)}
+            onClick={() => setActiveProcess(idx)}
+            whileHover={{ y: -4 }}
+            whileTap={{ scale: 0.99 }}
+            transition={{ duration: 0.2 }}
+            className={`
+              group
+              relative
+              min-h-[190px]
+              cursor-pointer
+              overflow-hidden
+              border
+              bg-white/65
+              p-4
+              backdrop-blur-md
+              transition-all
+              duration-300
+              sm:min-h-[210px]
+              sm:p-5
+              lg:min-h-[225px]
+              ${
+                isCurrent
+                  ? "border-blue-400 shadow-xl shadow-blue-500/10 ring-1 ring-blue-500/10"
+                  : "border-slate-200/80 hover:border-blue-200 hover:bg-white/80 hover:shadow-lg"
+              }
+            `}
+          >
+            {/* Card Glow */}
+            {isCurrent && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                className="
+                  pointer-events-none
+                  absolute
+                  -right-16
+                  -top-16
+                  h-40
+                  w-40
+                  rounded-full
+                  bg-blue-500/[0.08]
+                  blur-3xl
+                "
               />
+            )}
 
-              {/* Ambient Glow */}
-              <div className="absolute -right-24 -top-24 w-64 h-64 bg-blue-500/10 blur-[90px] rounded-full" />
+            {/* Active Side Line */}
+            <motion.div
+              initial={false}
+              animate={{
+                scaleY: isCurrent ? 1 : 0,
+              }}
+              transition={{ duration: 0.3 }}
+              className="
+                absolute
+                bottom-0
+                left-0
+                top-0
+                w-[2px]
+                origin-top
+                bg-blue-600
+              "
+            />
+
+            {/* Background Number */}
+            <span
+              className={`
+                pointer-events-none
+                absolute
+                -right-1
+                -top-4
+                select-none
+                font-mono
+                text-[70px]
+                font-black
+                leading-none
+                tracking-[-0.08em]
+                transition-all
+                duration-300
+                sm:text-[80px]
+                ${
+                  isCurrent
+                    ? "text-blue-600/[0.07]"
+                    : "text-slate-900/[0.025]"
+                }
+              `}
+            >
+              {step.num}
+            </span>
+
+            {/* Step Header */}
+            <div className="relative z-10 mb-7 flex items-center justify-between sm:mb-8">
+              <span
+                className={`
+                  font-mono
+                  text-[11px]
+                  font-black
+                  tracking-[0.15em]
+                  transition-colors
+                  ${
+                    isCurrent
+                      ? "text-blue-600"
+                      : "text-slate-400 group-hover:text-blue-500"
+                  }
+                `}
+              >
+                {step.num}
+              </span>
+
+              <span
+                className={`
+                  h-1.5
+                  w-1.5
+                  rounded-full
+                  transition-all
+                  duration-300
+                  ${
+                    isCurrent
+                      ? "animate-pulse bg-blue-600 shadow-[0_0_12px_rgba(37,99,235,0.7)]"
+                      : "bg-slate-200 group-hover:bg-blue-300"
+                  }
+                `}
+              />
+            </div>
+
+            {/* Content */}
+            <div className="relative z-10">
+
+              <div className="mb-2 flex items-center gap-2">
+                <span className="h-px w-5 bg-blue-200 transition-all duration-300 group-hover:w-8" />
+
+                <span
+                  className={`
+                    font-mono
+                    text-[8px]
+                    font-bold
+                    uppercase
+                    tracking-[0.16em]
+                    ${
+                      isCurrent
+                        ? "text-blue-600"
+                        : "text-slate-400"
+                    }
+                  `}
+                >
+                  Phase {step.num}
+                </span>
+              </div>
+
+              <h4
+                className={`
+                  text-base
+                  font-black
+                  tracking-[-0.02em]
+                  transition-colors
+                  sm:text-lg
+                  ${
+                    isCurrent
+                      ? "text-[#0A1128]"
+                      : "text-slate-800 group-hover:text-[#0A1128]"
+                  }
+                `}
+              >
+                {step.title}
+              </h4>
+
+              <p className="mt-2 max-w-sm text-[11px] font-light leading-[1.65] text-slate-500 sm:text-xs sm:leading-relaxed">
+                {step.desc}
+              </p>
+            </div>
+
+            {/* Bottom Metadata */}
+            <div className="absolute bottom-0 left-4 right-4 flex items-center justify-between border-t border-slate-100 py-3 sm:left-5 sm:right-5">
+
+              <span className="font-mono text-[7px] uppercase tracking-[0.16em] text-slate-400 sm:text-[8px]">
+                NOVAVEY / {step.num}
+              </span>
 
               <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeProcess}
-                  initial={{ opacity: 0, x: 15 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -15 }}
-                  transition={{ duration: 0.3 }}
-                  className="relative z-10 h-full flex flex-col justify-between"
-                >
-                  {/* System Label */}
-                  <div className="flex items-center justify-between mb-10">
-                    <span className="font-mono text-[10px] tracking-widest text-blue-600 font-bold">
-                      PHASE_{processSteps[activeProcess].num}
-                    </span>
-
-                    <span className="font-mono text-[9px] text-slate-400">
-                      0{activeProcess + 1} / 04
-                    </span>
-                  </div>
-
-                  {/* Main Content */}
-                  <div>
-                    <h4 className="text-3xl sm:text-4xl font-black tracking-tight text-[#0A1128] mb-4">
-                      {processSteps[activeProcess].title}
-                    </h4>
-
-                    <p className="text-base sm:text-lg text-slate-600 font-light leading-relaxed max-w-xl">
-                      {processSteps[activeProcess].desc}
-                    </p>
-                  </div>
-
-                  {/* Footer Metadata */}
-                  <div className="mt-12 pt-6 border-t border-slate-200/80 flex items-center justify-between">
-                    <span className="font-mono text-[9px] text-slate-400 tracking-wider">
-                      NOVAVEY ITERATIVE WORKFLOW
-                    </span>
-
-                    <span className="font-mono text-[9px] font-bold text-blue-600">
-                      STATUS: READY
-                    </span>
-                  </div>
-                </motion.div>
+                {isCurrent ? (
+                  <motion.span
+                    key="selected"
+                    initial={{ opacity: 0, x: 5 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -5 }}
+                    className="flex items-center gap-1.5 font-mono text-[7px] font-bold uppercase tracking-[0.15em] text-blue-600 sm:text-[8px]"
+                  >
+                    <span className="h-1 w-1 rounded-full bg-blue-600" />
+                    SELECTED
+                  </motion.span>
+                ) : (
+                  <motion.span
+                    key="ready"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    className="font-mono text-[7px] uppercase tracking-[0.15em] text-slate-300 sm:text-[8px]"
+                  >
+                    READY
+                  </motion.span>
+                )}
               </AnimatePresence>
             </div>
-          </div>
-        </motion.div>
+
+            {/* Mobile Active Indicator */}
+            <motion.div
+              initial={false}
+              animate={{
+                opacity: isCurrent ? 1 : 0,
+                scaleX: isCurrent ? 1 : 0,
+              }}
+              transition={{ duration: 0.3 }}
+              className="
+                absolute
+                bottom-0
+                left-0
+                right-0
+                h-[2px]
+                origin-left
+                bg-blue-600
+                sm:hidden
+              "
+            />
+          </motion.div>
+        );
+      })}
+    </div>
+
+    {/* ================= PROCESS FOOTER ================= */}
+    <div className="mt-6 flex items-center justify-center gap-3 sm:mt-7">
+
+      <span className="h-px w-8 bg-slate-200 sm:w-12" />
+
+      <span className="font-mono text-[7px] uppercase tracking-[0.2em] text-slate-400 sm:text-[8px]">
+        IDEA → STRATEGY → BUILD → GROW
+      </span>
+
+      <span className="h-px w-8 bg-slate-200 sm:w-12" />
+
+    </div>
+
+  </div>
+</motion.div>
 
       </div>
     </section>
