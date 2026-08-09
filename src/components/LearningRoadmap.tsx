@@ -26,7 +26,7 @@ import {
   Rocket,
   Users,
 } from "lucide-react";
-
+import type { Variants } from "framer-motion";
 interface CourseCategory {
   id: string;
   step: string;
@@ -269,34 +269,32 @@ export function LearningRoadmap() {
     window.open(`https://wa.me/${phoneNumber}?text=${message}`, "_blank");
   };
 
-  const slideVariants = {
-    enter: (dir: number) => ({
-      x: dir > 0 ? 100 : -100,
-      opacity: 0,
-      scale: 0.95,
-      filter: "blur(12px)",
-    }),
-    center: {
-      x: 0,
-      opacity: 1,
-      scale: 1,
-      filter: "blur(0px)",
-      transition: {
-        duration: 0.6,
-        ease: [0.16, 1, 0.3, 1],
-      },
+  const slideVariants: Variants = {
+  enter: (dir: number) => ({
+    x: dir > 0 ? 300 : -300,
+    opacity: 0,
+    scale: 0.95,
+    filter: "blur(8px)",
+  }),
+
+  center: {
+    x: 0,
+    opacity: 1,
+    scale: 1,
+    filter: "blur(0px)",
+    transition: {
+      duration: 0.5,
+      ease: [0.22, 1, 0.36, 1],
     },
-    exit: (dir: number) => ({
-      x: dir > 0 ? -100 : 100,
-      opacity: 0,
-      scale: 0.95,
-      filter: "blur(12px)",
-      transition: {
-        duration: 0.4,
-        ease: [0.7, 0, 0.84, 0],
-      },
-    }),
-  };
+  },
+
+  exit: (dir: number) => ({
+    x: dir > 0 ? -300 : 300,
+    opacity: 0,
+    scale: 0.95,
+    filter: "blur(8px)",
+  }),
+};
 
   return (
     <motion.section

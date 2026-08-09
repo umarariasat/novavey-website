@@ -2,9 +2,10 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
-import { Menu, X, ArrowRight, ArrowUpRight } from "lucide-react";
 
+import { Menu, X, ArrowRight, ArrowUpRight } from "lucide-react";
+import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
+import type { Variants } from "framer-motion";
 export default function Navbar() {
   const [expanded, setExpanded] = useState(false);
   const [activeTab, setActiveTab] = useState("Home");
@@ -46,27 +47,34 @@ export default function Navbar() {
     };
   }, [expanded]);
 
-  // Motion Variants for Staggered Drawer Animations
-  const navContainerVariants = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.05,
-        delayChildren: 0.08,
-      },
+const navContainerVariants: Variants = {
+  hidden: {
+    opacity: 0,
+  },
+  show: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.05,
+      delayChildren: 0.08,
     },
-  };
+  },
+};
 
-  const navItemVariants = {
-    hidden: { opacity: 0, x: -20 },
-    show: {
-      opacity: 1,
-      x: 0,
-      transition: { type: "spring", stiffness: 300, damping: 24 },
+const navItemVariants: Variants = {
+  hidden: {
+    opacity: 0,
+    x: -20,
+  },
+  show: {
+    opacity: 1,
+    x: 0,
+    transition: {
+      type: "spring",
+      stiffness: 300,
+      damping: 24,
     },
-  };
-
+  },
+};
   const handleScrollTo = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     const target = document.querySelector(href);
