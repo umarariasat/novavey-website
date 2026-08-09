@@ -269,7 +269,7 @@ export function LearningRoadmap() {
     window.open(`https://wa.me/${phoneNumber}?text=${message}`, "_blank");
   };
 
-  const slideVariants: Variants = {
+const slideVariants: Variants = {
   enter: (dir: number) => ({
     x: dir > 0 ? 300 : -300,
     opacity: 0,
@@ -284,7 +284,7 @@ export function LearningRoadmap() {
     filter: "blur(0px)",
     transition: {
       duration: 0.5,
-      ease: [0.22, 1, 0.36, 1],
+      ease: [0.22, 1, 0.36, 1] as const,
     },
   },
 
