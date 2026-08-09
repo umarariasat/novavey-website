@@ -5,8 +5,8 @@ import {
   Mail,
   ShieldCheck,
   Globe,
-  Instagram,
-  Linkedin,
+  Share2,
+  Camera,
 } from "lucide-react";
 
 export default function Footer() {
@@ -128,7 +128,7 @@ export default function Footer() {
                   aria-label="LinkedIn Profile"
                   className="h-9 w-9 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center text-slate-600 hover:text-slate-900 hover:border-blue-600/50 transition shadow-xs shrink-0"
                 >
-                  <Linkedin size={16} />
+                  <Share2 size={16} />
                 </a>
                 <a
                   href="https://www.instagram.com/novaveytech"
@@ -137,7 +137,7 @@ export default function Footer() {
                   aria-label="Instagram Profile"
                   className="h-9 w-9 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center text-slate-600 hover:text-slate-900 hover:border-blue-600/50 transition shadow-xs shrink-0"
                 >
-                  <Instagram size={16} />
+                  <Camera size={16} />
                 </a>
               </div>
             </div>
