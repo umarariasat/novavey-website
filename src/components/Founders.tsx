@@ -479,125 +479,373 @@ export default function Founders() {
           </div>
 
           {/* ================= PHILOSOPHY CARDS ================= */}
-          <motion.div
-            variants={itemVariants}
-            className="relative z-30 mt-3 sm:mt-6 grid grid-cols-1 border border-slate-200 bg-white/45 backdrop-blur-[1px] md:grid-cols-3"
+        <motion.div
+  variants={itemVariants}
+  className="
+    relative
+    z-30
+    mt-3
+    grid
+    grid-cols-1
+    border
+    border-slate-200
+    bg-white/45
+    backdrop-blur-[1px]
+
+    sm:mt-6
+    md:grid-cols-3
+  "
+>
+  {coreValuesData.map((value, index) => {
+    const isHovered = hoveredValue === index;
+
+    return (
+      <div
+        key={index}
+        onMouseEnter={() => setHoveredValue(index)}
+        onMouseLeave={() => setHoveredValue(null)}
+        onClick={() =>
+          setHoveredValue(hoveredValue === index ? null : index)
+        }
+        className={`
+          group
+          relative
+          min-h-[205px]
+          cursor-pointer
+          overflow-hidden
+          border-slate-200
+          p-3
+          transition-all
+          duration-300
+          hover:bg-white/70
+          border-b
+
+          sm:min-h-[340px]
+          sm:p-7
+
+          md:min-h-[360px]
+          md:border-b-0
+
+          ${index !== 2 ? "md:border-r" : ""}
+        `}
+      >
+        {/* ACTIVE BLUE LINE */}
+        <motion.div
+          initial={{ scaleY: 0 }}
+          animate={{
+            scaleY: isHovered ? 1 : 0,
+          }}
+          transition={{ duration: 0.3 }}
+          className="
+            absolute
+            bottom-0
+            left-0
+            top-0
+            z-20
+            w-[2px]
+            origin-top
+            bg-blue-600
+
+            sm:w-[3px]
+          "
+        />
+
+        {/* =====================================================
+            CARD HEADER
+        ===================================================== */}
+
+        <div
+          className="
+            relative
+            z-10
+            flex
+            items-start
+            justify-between
+            gap-2
+          "
+        >
+          <div
+            className="
+              flex
+              min-w-0
+              items-center
+              gap-1.5
+
+              sm:gap-3
+            "
           >
-            {coreValuesData.map((value, index) => {
-              const isHovered = hoveredValue === index;
+            {/* ICON */}
 
-              return (
-                <div
-                  key={index}
-                  onMouseEnter={() => setHoveredValue(index)}
-                  onMouseLeave={() => setHoveredValue(null)}
-                  onClick={() => setHoveredValue(hoveredValue === index ? null : index)}
-                  className={`
-                    group
-                    relative
-                    min-h-[240px] sm:min-h-[360px]
-                    cursor-pointer
-                    border-slate-200
-                    p-4 sm:p-7
-                    transition-all
-                    duration-300
-                    hover:bg-white/70
-                    border-b
-                    md:border-b-0
-                    ${index !== 2 ? "md:border-r" : ""}
-                  `}
+            <div
+              className="
+                flex
+                h-7
+                w-7
+                shrink-0
+                items-center
+                justify-center
+                border
+                border-blue-100
+                bg-blue-50/95
+                text-blue-700
+                transition-transform
+                duration-300
+                group-hover:scale-105
+
+                sm:h-11
+                sm:w-11
+              "
+            >
+              <value.icon
+                size={14}
+                className="
+                  sm:h-[22px]
+                  sm:w-[22px]
+                "
+                strokeWidth={1.5}
+              />
+            </div>
+
+            {/* PRINCIPLE LABEL */}
+
+            <span
+              className="
+                truncate
+                font-mono
+                text-[7px]
+                uppercase
+                tracking-[0.1em]
+                text-slate-400
+
+                sm:text-[10px]
+                sm:tracking-widest
+              "
+            >
+              Principle
+            </span>
+          </div>
+
+          {/* NUMBER */}
+
+          <span
+            className="
+              shrink-0
+              font-mono
+              text-[10px]
+              font-bold
+              text-blue-600
+
+              sm:text-sm
+            "
+          >
+            {value.number}
+          </span>
+        </div>
+
+        {/* =====================================================
+            MAIN CONTENT
+        ===================================================== */}
+
+        <div
+          className="
+            relative
+            z-10
+            mt-5
+            space-y-1.5
+            pb-11
+
+            sm:mt-14
+            sm:space-y-5
+            sm:pb-0
+          "
+        >
+          <h4
+            className="
+              text-[15px]
+              font-black
+              leading-tight
+              tracking-[-0.025em]
+              text-slate-950
+
+              sm:text-2xl
+            "
+          >
+            {value.title}
+          </h4>
+
+          <p
+            className="
+              font-mono
+              text-[10px]
+              leading-[1.45]
+              text-slate-600
+
+              sm:text-sm
+              sm:leading-7
+            "
+          >
+            {value.description}
+          </p>
+        </div>
+
+        {/* =====================================================
+            BOTTOM INTERACTION
+        ===================================================== */}
+
+        <div
+          className="
+            absolute
+            bottom-3
+            left-3
+            right-3
+            z-20
+
+            sm:bottom-7
+            sm:left-7
+            sm:right-7
+          "
+        >
+          <div
+            className="
+              border-t
+              border-slate-200
+              pt-2
+
+              sm:pt-4
+            "
+          >
+            <AnimatePresence mode="wait">
+              {isHovered ? (
+                <motion.div
+                  key="active"
+                  initial={{
+                    opacity: 0,
+                    y: 6,
+                  }}
+                  animate={{
+                    opacity: 1,
+                    y: 0,
+                  }}
+                  exit={{
+                    opacity: 0,
+                    y: -6,
+                  }}
+                  transition={{
+                    duration: 0.2,
+                  }}
+                  className="
+                    flex
+                    flex-wrap
+                    gap-1
+
+                    sm:gap-1.5
+                  "
                 >
-                  <motion.div
-                    initial={{ scaleY: 0 }}
-                    animate={{ scaleY: isHovered ? 1 : 0 }}
-                    transition={{ duration: 0.3 }}
-                    className="absolute bottom-0 left-0 top-0 w-[3px] origin-top bg-blue-600"
-                  />
+                  {value.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="
+                        border
+                        border-blue-100
+                        bg-blue-50
+                        px-1.5
+                        py-0.5
+                        font-mono
+                        text-[7px]
+                        font-bold
+                        tracking-wide
+                        text-blue-700
 
-                  {/* CARD HEADER */}
-                  <div className="flex items-start justify-between">
-                    <div className="flex items-center gap-2 sm:gap-3">
-                      <div className="flex h-8 w-8 sm:h-11 sm:w-11 items-center justify-center border border-blue-100 bg-blue-50/95 text-blue-700 transition-transform duration-300 group-hover:scale-105">
-                        <value.icon
-                          size={16}
-                          className="sm:w-[22px]"
-                          strokeWidth={1.5}
-                        />
-                      </div>
-
-                      <span className="font-mono text-[9px] sm:text-[10px] uppercase tracking-widest text-slate-400">
-                        Principle
-                      </span>
-                    </div>
-
-                    <span className="font-mono text-xs sm:text-sm font-bold text-blue-600">
-                      {value.number}
+                        sm:px-2.5
+                        sm:py-1
+                        sm:text-[9px]
+                      "
+                    >
+                      {tag}
                     </span>
-                  </div>
+                  ))}
+                </motion.div>
+              ) : (
+                <motion.div
+                  key="idle"
+                  initial={{
+                    opacity: 0,
+                  }}
+                  animate={{
+                    opacity: 1,
+                  }}
+                  exit={{
+                    opacity: 0,
+                  }}
+                  className="
+                    flex
+                    items-center
+                    justify-between
+                  "
+                >
+                  <span
+                    className="
+                      font-mono
+                      text-[7px]
+                      uppercase
+                      tracking-[0.08em]
+                      text-slate-400
+                      transition-colors
+                      group-hover:text-blue-600
 
-                  {/* MAIN CONTENT */}
-                  <div className="mt-6 sm:mt-14 space-y-2 sm:space-y-5 pb-10 sm:pb-0">
-                    <h4 className="text-base sm:text-2xl font-black tracking-[-0.02em] text-slate-950">
-                      {value.title}
-                    </h4>
-
-                    <p className="font-mono text-xs sm:text-sm leading-5 sm:leading-7 text-slate-600">
-                      {value.description}
-                    </p>
-                  </div>
-
-                  {/* BOTTOM INTERACTION */}
-                  <div className="absolute bottom-4 sm:bottom-7 left-4 sm:left-7 right-4 sm:right-7">
-                    <div className="border-t border-slate-200 pt-2.5 sm:pt-4">
-                      <AnimatePresence mode="wait">
-                        {isHovered ? (
-                          <motion.div
-                            key="active"
-                            initial={{ opacity: 0, y: 6 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -6 }}
-                            transition={{ duration: 0.2 }}
-                            className="flex flex-wrap gap-1.5"
-                          >
-                            {value.tags.map((tag) => (
-                              <span
-                                key={tag}
-                                className="border border-blue-100 bg-blue-50 px-2 py-0.5 sm:px-2.5 sm:py-1 font-mono text-[8px] sm:text-[9px] font-bold tracking-wide text-blue-700"
-                              >
-                                {tag}
-                              </span>
-                            ))}
-                          </motion.div>
-                        ) : (
-                          <motion.div
-                            key="idle"
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            exit={{ opacity: 0 }}
-                            className="flex items-center justify-between"
-                          >
-                            <span className="font-mono text-[9px] sm:text-[10px] uppercase tracking-widest text-slate-400 transition-colors group-hover:text-blue-600">
-                              Inspect principle
-                            </span>
-
-                            <Plus
-                              size={12}
-                              className="sm:w-[14px] text-slate-400 transition-all duration-300 group-hover:rotate-90 group-hover:text-blue-600"
-                            />
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </div>
-                  </div>
-
-                  {/* BACKGROUND NUMBER */}
-                  <span className="pointer-events-none absolute bottom-8 sm:bottom-16 right-4 sm:right-6 select-none text-5xl sm:text-7xl font-black tracking-tighter text-blue-600/[0.025]">
-                    {value.number}
+                      sm:text-[10px]
+                      sm:tracking-widest
+                    "
+                  >
+                    Inspect principle
                   </span>
-                </div>
-              );
-            })}
-          </motion.div>
+
+                  <Plus
+                    size={11}
+                    className="
+                      text-slate-400
+                      transition-all
+                      duration-300
+                      group-hover:rotate-90
+                      group-hover:text-blue-600
+
+                      sm:h-[14px]
+                      sm:w-[14px]
+                    "
+                  />
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        </div>
+
+        {/* =====================================================
+            BACKGROUND NUMBER
+        ===================================================== */}
+
+        <span
+          className="
+            pointer-events-none
+            absolute
+            bottom-8
+            right-3
+            select-none
+            text-5xl
+            font-black
+            tracking-tighter
+            text-blue-600/[0.025]
+
+            sm:bottom-16
+            sm:right-6
+            sm:text-7xl
+          "
+        >
+          {value.number}
+        </span>
+      </div>
+    );
+  })}
+</motion.div>
         </motion.div>
 
       </div>

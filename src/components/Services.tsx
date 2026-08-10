@@ -146,40 +146,79 @@ export default function Services() {
 
 {/* =========================================================
     SERVICE EXPERIENCE
-    ========================================================= */}
-<div className="relative">
+========================================================= */}
 
+<div className="relative w-full max-w-full overflow-hidden">
 
   {/* =========================================================
       AI FACE — RIGHT AMBIENT INTELLIGENCE VISUAL
-      Desktop only
-      ========================================================= */}
+
+      Visible on mobile + desktop
+  ========================================================= */}
+
   <div
     className="
       pointer-events-none
       absolute
-      right-[-220px]
-      top-[40px]
+      right-[-40px]
+      top-[80px]
       z-0
-      hidden
-      h-[620px]
-      w-[620px]
+      flex
+      h-[330px]
+      w-[330px]
       items-center
       justify-center
-      lg:flex
-      xl:right-[-260px]
+      opacity-40
+      sm:right-[-60px]
+      sm:top-[70px]
+      sm:h-[400px]
+      sm:w-[400px]
+      sm:opacity-45
+      lg:right-[-70px]
+      lg:top-[40px]
+      lg:h-[620px]
+      lg:w-[620px]
+      lg:opacity-100
+      xl:right-[-90px]
       xl:h-[720px]
       xl:w-[720px]
     "
   >
 
     {/* ================= AMBIENT GLOW ================= */}
-    <div className="absolute inset-[-100px] rounded-full bg-blue-500/[0.07] blur-[130px]" />
 
-    <div className="absolute inset-[-30px] rounded-full bg-gradient-to-br from-blue-500/[0.09] via-indigo-500/[0.05] to-sky-400/[0.03] blur-[70px]" />
+    <div
+      className="
+        absolute
+        inset-[-70px]
+        rounded-full
+        bg-blue-500/[0.07]
+        blur-[100px]
+        sm:inset-[-90px]
+        sm:blur-[120px]
+        lg:inset-[-100px]
+        lg:blur-[130px]
+      "
+    />
+
+    <div
+      className="
+        absolute
+        inset-[-20px]
+        rounded-full
+        bg-gradient-to-br
+        from-blue-500/[0.09]
+        via-indigo-500/[0.05]
+        to-sky-400/[0.03]
+        blur-[50px]
+        sm:blur-[60px]
+        lg:blur-[70px]
+      "
+    />
 
 
     {/* ================= OUTER TECHNICAL ORBIT ================= */}
+
     <motion.div
       animate={{ rotate: 360 }}
       transition={{
@@ -189,15 +228,18 @@ export default function Services() {
       }}
       className="
         absolute
-        inset-[20px]
+        inset-[10px]
         rounded-full
         border
         border-blue-500/[0.12]
+        sm:inset-[15px]
+        lg:inset-[20px]
       "
     />
 
 
     {/* ================= DASHED INNER ORBIT ================= */}
+
     <motion.div
       animate={{ rotate: -360 }}
       transition={{
@@ -207,16 +249,19 @@ export default function Services() {
       }}
       className="
         absolute
-        inset-[70px]
+        inset-[45px]
         rounded-full
         border
         border-dashed
         border-indigo-500/[0.14]
+        sm:inset-[55px]
+        lg:inset-[70px]
       "
     />
 
 
     {/* ================= THIRD SUBTLE ORBIT ================= */}
+
     <motion.div
       animate={{ rotate: 360 }}
       transition={{
@@ -226,20 +271,24 @@ export default function Services() {
       }}
       className="
         absolute
-        inset-[120px]
+        inset-[80px]
         rounded-full
         border
         border-sky-500/[0.08]
+        sm:inset-[95px]
+        lg:inset-[120px]
       "
     />
 
 
     {/* =========================================================
         AI FACE
-        ========================================================= */}
+
+    ========================================================= */}
+
     <motion.div
       animate={{
-        y: [0, -10, 0],
+        y: [0, -8, 0],
         scale: [1, 1.025, 1],
       }}
       transition={{
@@ -249,24 +298,26 @@ export default function Services() {
       }}
       className="
         absolute
-        inset-[-80px]
+        inset-[35px]
         z-10
         flex
         items-center
         justify-center
+        sm:inset-[45px]
+        lg:inset-[55px]
       "
     >
       <Image
         src="/images/ai-face.png"
         alt="NovaVey AI Intelligence"
-        width={1200}
-        height={1200}
+        width={1500}
+        height={1500}
         priority
         className="
           h-full
           w-full
           object-contain
-          opacity-[0.45]
+          opacity-[0.52]
           contrast-125
           brightness-95
         "
@@ -275,18 +326,24 @@ export default function Services() {
 
 
     {/* ================= FACE GLOW ================= */}
+
     <div
       className="
         absolute
-        inset-[140px]
+        inset-[80px]
         rounded-full
         bg-blue-500/[0.06]
-        blur-[90px]
+        blur-[60px]
+        sm:inset-[100px]
+        sm:blur-[75px]
+        lg:inset-[140px]
+        lg:blur-[90px]
       "
     />
 
 
     {/* ================= DATA POINT 01 ================= */}
+
     <motion.div
       animate={{
         opacity: [0.3, 1, 0.3],
@@ -301,16 +358,20 @@ export default function Services() {
         absolute
         left-[12%]
         top-[25%]
-        h-2
-        w-2
+        h-1.5
+        w-1.5
         rounded-full
         bg-blue-500
-        shadow-[0_0_18px_rgba(37,99,235,0.9)]
+        shadow-[0_0_14px_rgba(37,99,235,0.9)]
+        sm:h-2
+        sm:w-2
+        sm:shadow-[0_0_18px_rgba(37,99,235,0.9)]
       "
     />
 
 
     {/* ================= DATA POINT 02 ================= */}
+
     <motion.div
       animate={{
         opacity: [0.2, 1, 0.2],
@@ -326,16 +387,20 @@ export default function Services() {
         absolute
         bottom-[25%]
         right-[10%]
-        h-2
-        w-2
+        h-1.5
+        w-1.5
         rounded-full
         bg-indigo-500
-        shadow-[0_0_18px_rgba(79,70,229,0.9)]
+        shadow-[0_0_14px_rgba(79,70,229,0.9)]
+        sm:h-2
+        sm:w-2
+        sm:shadow-[0_0_18px_rgba(79,70,229,0.9)]
       "
     />
 
 
     {/* ================= DATA POINT 03 ================= */}
+
     <motion.div
       animate={{
         opacity: [0.2, 0.9, 0.2],
@@ -360,6 +425,7 @@ export default function Services() {
 
 
     {/* ================= DATA POINT 04 ================= */}
+
     <motion.div
       animate={{
         opacity: [0.2, 0.8, 0.2],
@@ -386,10 +452,26 @@ export default function Services() {
 
   {/* =========================================================
       SERVICE LIST
-      Left side on desktop
-      Full width on mobile
-      ========================================================= */}
-  <div className="relative z-20 max-w-5xl border-t border-slate-200 lg:pr-72">
+
+      Desktop:
+      Left side with AI visual on right
+
+      Mobile:
+      Full width
+      AI visual remains visible in background
+  ========================================================= */}
+
+  <div
+    className="
+      relative
+      z-20
+      w-full
+      max-w-5xl
+      border-t
+      border-slate-200
+      lg:pr-72
+    "
+  >
 
     {services.map((srv) => {
       const isActive = activeService.num === srv.num;
@@ -400,20 +482,37 @@ export default function Services() {
           onMouseEnter={() => setActiveService(srv)}
           onClick={() => setActiveService(srv)}
           initial={false}
-          className={`group relative cursor-pointer border-b transition-all duration-300 ${
-            isActive
-              ? "border-blue-600 bg-blue-50/20 pl-3 sm:pl-4"
-              : "border-slate-200 pl-0 hover:border-slate-300"
-          }`}
+          className={`
+            group
+            relative
+            w-full
+            min-w-0
+            cursor-pointer
+            border-b
+            border-l-2
+            transition-all
+            duration-300
+            ${
+              isActive
+                ? "border-blue-600 bg-blue-50/20"
+                : "border-slate-200 border-l-transparent hover:border-slate-300"
+            }
+          `}
         >
 
-          {/* ================= SERVICE HEADER ================= */}
+          {/* =================================================
+              SERVICE HEADER
+          ================================================= */}
+
           <div
             className="
               flex
+              w-full
+              min-w-0
               flex-col
               justify-between
               gap-2
+              px-0
               py-5
               sm:flex-row
               sm:items-baseline
@@ -422,27 +521,57 @@ export default function Services() {
             "
           >
 
-            <div className="flex min-w-0 items-baseline gap-3 sm:gap-6">
+            {/* ================= NUMBER + TITLE ================= */}
 
-              {/* Number */}
+            <div
+              className="
+                flex
+                min-w-0
+                max-w-full
+                items-baseline
+                gap-3
+                sm:gap-6
+              "
+            >
+
               <span
-                className={`shrink-0 font-mono text-[10px] font-bold tracking-wider sm:text-xs ${
-                  isActive
-                    ? "text-blue-600"
-                    : "text-slate-400"
-                }`}
+                className={`
+                  shrink-0
+                  font-mono
+                  text-[10px]
+                  font-bold
+                  tracking-wider
+                  sm:text-xs
+                  ${
+                    isActive
+                      ? "text-blue-600"
+                      : "text-slate-400"
+                  }
+                `}
               >
                 {srv.num}
               </span>
 
 
-              {/* Title */}
               <h3
-                className={`text-lg font-extrabold leading-tight tracking-tight transition-all duration-300 sm:text-2xl md:text-3xl ${
-                  isActive
-                    ? "translate-x-1 text-[#0A1128] sm:translate-x-2"
-                    : "text-slate-500 group-hover:text-slate-900"
-                }`}
+                className={`
+                  min-w-0
+                  max-w-full
+                  break-words
+                  text-lg
+                  font-extrabold
+                  leading-tight
+                  tracking-tight
+                  transition-all
+                  duration-300
+                  sm:text-2xl
+                  md:text-3xl
+                  ${
+                    isActive
+                      ? "translate-x-1 text-[#0A1128] sm:translate-x-2"
+                      : "text-slate-500 group-hover:text-slate-900"
+                  }
+                `}
               >
                 {srv.title}
               </h3>
@@ -451,26 +580,67 @@ export default function Services() {
 
 
             {/* ================= CATEGORY ================= */}
-            <div className="flex items-center gap-2 pl-7 sm:gap-3 sm:pl-0">
+
+            <div
+              className="
+                flex
+                min-w-0
+                flex-wrap
+                items-center
+                gap-2
+                pl-7
+                sm:gap-3
+                sm:pl-0
+              "
+            >
 
               <span
-                className={`font-mono text-[8px] uppercase tracking-widest transition-colors sm:text-[9px] ${
-                  isActive
-                    ? "text-blue-600"
-                    : "text-slate-400"
-                }`}
+                className={`
+                  max-w-full
+                  break-words
+                  font-mono
+                  text-[8px]
+                  uppercase
+                  tracking-widest
+                  transition-colors
+                  sm:text-[9px]
+                  ${
+                    isActive
+                      ? "text-blue-600"
+                      : "text-slate-400"
+                  }
+                `}
               >
                 {srv.category}
               </span>
 
 
               {isActive && (
-                <span className="flex items-center gap-1.5 font-mono text-[8px] uppercase tracking-widest text-emerald-500 sm:text-[9px]">
-
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
+                <span
+                  className="
+                    flex
+                    shrink-0
+                    items-center
+                    gap-1.5
+                    font-mono
+                    text-[8px]
+                    uppercase
+                    tracking-widest
+                    text-emerald-500
+                    sm:text-[9px]
+                  "
+                >
+                  <span
+                    className="
+                      h-1.5
+                      w-1.5
+                      animate-pulse
+                      rounded-full
+                      bg-emerald-500
+                    "
+                  />
 
                   ACTIVE
-
                 </span>
               )}
 
@@ -481,7 +651,8 @@ export default function Services() {
 
           {/* =================================================
               EXPANDED SERVICE INFORMATION
-              ================================================= */}
+          ================================================= */}
+
           <AnimatePresence initial={false}>
 
             {isActive && (
@@ -505,28 +676,77 @@ export default function Services() {
                   duration: 0.35,
                   ease: "easeOut",
                 }}
-                className="overflow-hidden"
+                className="w-full min-w-0 overflow-hidden"
               >
 
-                <div className="pb-5 pl-7 pr-3 sm:pb-7 sm:pl-12 sm:pr-4">
+                <div
+                  className="
+                    w-full
+                    min-w-0
+                    pb-5
+                    pl-7
+                    pr-3
+                    sm:pb-7
+                    sm:pl-12
+                    sm:pr-4
+                  "
+                >
 
-                  {/* Description */}
-                  <p className="mb-4 max-w-2xl text-xs font-light leading-5 text-slate-600 sm:mb-5 sm:text-base sm:leading-relaxed">
+                  <p
+                    className="
+                      mb-4
+                      w-full
+                      max-w-2xl
+                      break-words
+                      text-xs
+                      font-light
+                      leading-5
+                      text-slate-600
+                      sm:mb-5
+                      sm:text-base
+                      sm:leading-relaxed
+                    "
+                  >
                     {srv.desc}
                   </p>
 
 
                   {/* ================= STACK ================= */}
-                  <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
 
-                    <span className="mr-1 font-mono text-[8px] uppercase tracking-widest text-slate-400 sm:text-[9px]">
+                  <div
+                    className="
+                      flex
+                      w-full
+                      min-w-0
+                      flex-wrap
+                      items-center
+                      gap-1.5
+                      sm:gap-2
+                    "
+                  >
+
+                    <span
+                      className="
+                        mr-1
+                        shrink-0
+                        font-mono
+                        text-[8px]
+                        uppercase
+                        tracking-widest
+                        text-slate-400
+                        sm:text-[9px]
+                      "
+                    >
                       STACK
                     </span>
+
 
                     {srv.stack?.map((tech) => (
                       <span
                         key={tech}
                         className="
+                          max-w-full
+                          break-words
                           rounded-md
                           border
                           border-blue-100
@@ -561,6 +781,8 @@ export default function Services() {
   </div>
 
 </div>
+
+
 
         {/* ================= SYSTEM ARCHITECTURE ================= */}
         <motion.div
@@ -918,21 +1140,37 @@ className="mb-12 py-12 border-t border-b border-slate-200 relative overflow-hidd
           </div>
         </motion.div>
 
-       {/* ================= DELIVERY PROCESS ================= */}
+
+{/* =========================================================
+    DELIVERY PROCESS
+========================================================= */}
+
 <motion.div
   initial={{ opacity: 0, y: 30 }}
   whileInView={{ opacity: 1, y: 0 }}
   viewport={{ once: true, amount: 0.15 }}
   transition={{ duration: 0.8 }}
-  className="relative mx-auto w-full max-w-6xl overflow-hidden"
+  className="
+    relative
+    mx-auto
+    w-full
+    max-w-6xl
+    overflow-hidden
+  "
 >
   {/* =========================================================
-      ATTRACTIVE TECHNICAL BACKGROUND
-      ========================================================= */}
+      TECHNICAL BACKGROUND
+  ========================================================= */}
 
   {/* Blueprint Grid */}
   <div
-    className="pointer-events-none absolute inset-0 opacity-[0.45]"
+    className="
+      pointer-events-none
+      absolute
+      inset-0
+      opacity-[0.35]
+      sm:opacity-[0.45]
+    "
     style={{
       backgroundImage: `
         linear-gradient(rgba(37,99,235,0.055) 1px, transparent 1px),
@@ -944,7 +1182,13 @@ className="mb-12 py-12 border-t border-b border-slate-200 relative overflow-hidd
 
   {/* Fine Dot Grid */}
   <div
-    className="pointer-events-none absolute inset-0 opacity-[0.3]"
+    className="
+      pointer-events-none
+      absolute
+      inset-0
+      opacity-[0.2]
+      sm:opacity-[0.3]
+    "
     style={{
       backgroundImage:
         "radial-gradient(rgba(37,99,235,0.18) 0.7px, transparent 0.7px)",
@@ -952,141 +1196,406 @@ className="mb-12 py-12 border-t border-b border-slate-200 relative overflow-hidd
     }}
   />
 
-  {/* Central Blue Glow */}
+  {/* Central Glow */}
   <div
     className="
       pointer-events-none
       absolute
       left-1/2
       top-[35%]
-      h-[420px]
-      w-[420px]
+      h-[260px]
+      w-[260px]
       -translate-x-1/2
       -translate-y-1/2
       rounded-full
-      bg-blue-500/[0.07]
-      blur-[120px]
-      sm:h-[600px]
-      sm:w-[600px]
+      bg-blue-500/[0.055]
+      blur-[90px]
+      sm:h-[420px]
+      sm:w-[420px]
+      sm:blur-[120px]
+      md:h-[600px]
+      md:w-[600px]
     "
   />
 
-  {/* Left Indigo Glow */}
+  {/* Left Glow */}
   <div
     className="
       pointer-events-none
       absolute
-      -left-[180px]
+      -left-[220px]
       top-[20%]
-      h-[400px]
-      w-[400px]
+      h-[300px]
+      w-[300px]
       rounded-full
-      bg-indigo-500/[0.045]
-      blur-[110px]
+      bg-indigo-500/[0.035]
+      blur-[90px]
+      sm:-left-[180px]
+      sm:h-[400px]
+      sm:w-[400px]
+      sm:blur-[110px]
     "
   />
 
-  {/* Right Sky Glow */}
+  {/* Right Glow */}
   <div
     className="
       pointer-events-none
       absolute
-      -right-[180px]
+      -right-[220px]
       bottom-[10%]
-      h-[400px]
-      w-[400px]
+      h-[300px]
+      w-[300px]
       rounded-full
-      bg-sky-400/[0.05]
-      blur-[120px]
+      bg-sky-400/[0.04]
+      blur-[100px]
+      sm:-right-[180px]
+      sm:h-[400px]
+      sm:w-[400px]
+      sm:blur-[120px]
     "
   />
 
   {/* =========================================================
       ARCHITECTURAL FRAME
-      ========================================================= */}
+  ========================================================= */}
 
-  <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-200 to-transparent" />
+  <div
+    className="
+      pointer-events-none
+      absolute
+      inset-x-0
+      top-0
+      h-px
+      bg-gradient-to-r
+      from-transparent
+      via-blue-200
+      to-transparent
+    "
+  />
 
-  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-blue-100 to-transparent" />
+  <div
+    className="
+      pointer-events-none
+      absolute
+      inset-x-0
+      bottom-0
+      h-px
+      bg-gradient-to-r
+      from-transparent
+      via-blue-100
+      to-transparent
+    "
+  />
 
-  {/* Vertical technical lines */}
-  <div className="pointer-events-none absolute left-[8%] top-0 hidden h-full w-px bg-blue-100/50 lg:block" />
-  <div className="pointer-events-none absolute right-[8%] top-0 hidden h-full w-px bg-blue-100/50 lg:block" />
+  {/* Desktop Vertical Lines */}
+  <div
+    className="
+      pointer-events-none
+      absolute
+      left-[8%]
+      top-0
+      hidden
+      h-full
+      w-px
+      bg-blue-100/50
+      lg:block
+    "
+  />
 
-  {/* Corner markers */}
-  <div className="pointer-events-none absolute left-0 top-0 h-8 w-8 border-l border-t border-blue-300/50" />
-  <div className="pointer-events-none absolute right-0 top-0 h-8 w-8 border-r border-t border-blue-300/50" />
-  <div className="pointer-events-none absolute bottom-0 left-0 h-8 w-8 border-b border-l border-blue-300/50" />
-  <div className="pointer-events-none absolute bottom-0 right-0 h-8 w-8 border-b border-r border-blue-300/50" />
+  <div
+    className="
+      pointer-events-none
+      absolute
+      right-[8%]
+      top-0
+      hidden
+      h-full
+      w-px
+      bg-blue-100/50
+      lg:block
+    "
+  />
+
+  {/* Corner Markers */}
+
+  <div
+    className="
+      pointer-events-none
+      absolute
+      left-0
+      top-0
+      h-6
+      w-6
+      border-l
+      border-t
+      border-blue-300/50
+      sm:h-8
+      sm:w-8
+    "
+  />
+
+  <div
+    className="
+      pointer-events-none
+      absolute
+      right-0
+      top-0
+      h-6
+      w-6
+      border-r
+      border-t
+      border-blue-300/50
+      sm:h-8
+      sm:w-8
+    "
+  />
+
+  <div
+    className="
+      pointer-events-none
+      absolute
+      bottom-0
+      left-0
+      h-6
+      w-6
+      border-b
+      border-l
+      border-blue-300/50
+      sm:h-8
+      sm:w-8
+    "
+  />
+
+  <div
+    className="
+      pointer-events-none
+      absolute
+      bottom-0
+      right-0
+      h-6
+      w-6
+      border-b
+      border-r
+      border-blue-300/50
+      sm:h-8
+      sm:w-8
+    "
+  />
 
   {/* =========================================================
       CONTENT
-      ========================================================= */}
+  ========================================================= */}
 
-  <div className="relative z-10 px-1 py-8 sm:px-3 sm:py-10 md:py-12">
+  <div
+    className="
+      relative
+      z-10
+      px-3
+      py-8
+      sm:px-6
+      sm:py-10
+      md:px-8
+      md:py-12
+    "
+  >
+    {/* =========================================================
+        HEADER
+    ========================================================= */}
 
-    {/* ================= HEADER ================= */}
-    <div className="mx-auto mb-8 max-w-2xl text-center sm:mb-10 md:mb-12">
-
+    <div
+      className="
+        mx-auto
+        mb-8
+        max-w-2xl
+        text-center
+        sm:mb-10
+        md:mb-12
+      "
+    >
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
-        className="mb-3 inline-flex items-center gap-2"
+        className="
+          mb-3
+          inline-flex
+          items-center
+          gap-2
+        "
       >
-        <span className="font-mono text-[9px] font-bold tracking-[0.18em] text-blue-600 sm:text-[10px]">
+        <span
+          className="
+            font-mono
+            text-[8px]
+            font-bold
+            tracking-[0.16em]
+            text-blue-600
+            sm:text-[10px]
+            sm:tracking-[0.18em]
+          "
+        >
           [DELIVERY_METHODOLOGY]
         </span>
 
-        <span className="hidden h-px w-6 bg-blue-200 sm:block" />
+        <span
+          className="
+            hidden
+            h-px
+            w-6
+            bg-blue-200
+            sm:block
+          "
+        />
 
-        <span className="hidden font-mono text-[8px] tracking-widest text-slate-400 sm:block">
+        <span
+          className="
+            hidden
+            font-mono
+            text-[8px]
+            tracking-widest
+            text-slate-400
+            sm:block
+          "
+        >
           NOVAVEY PROCESS
         </span>
       </motion.div>
 
-      <h3 className="text-2xl font-black tracking-[-0.035em] text-[#0A1128] sm:text-3xl md:text-4xl">
+      <h3
+        className="
+          text-2xl
+          font-black
+          tracking-[-0.035em]
+          text-[#0A1128]
+          sm:text-3xl
+          md:text-4xl
+        "
+      >
         How we build{" "}
-        <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-500 bg-clip-text text-transparent">
+
+        <span
+          className="
+            bg-gradient-to-r
+            from-blue-600
+            via-indigo-600
+            to-sky-500
+            bg-clip-text
+            text-transparent
+          "
+        >
           together.
         </span>
       </h3>
 
-      <p className="mx-auto mt-2 max-w-xl px-3 text-[11px] font-light leading-relaxed text-slate-500 sm:mt-3 sm:px-0 sm:text-sm">
+      <p
+        className="
+          mx-auto
+          mt-2
+          max-w-xl
+          px-2
+          text-[10px]
+          font-light
+          leading-relaxed
+          text-slate-500
+          sm:mt-3
+          sm:px-0
+          sm:text-sm
+        "
+      >
         A clear, predictable process from your initial idea to deployment
         and ongoing growth.
       </p>
     </div>
 
-    {/* ================= PROCESS GRID ================= */}
-    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4 lg:gap-5">
+    {/* =========================================================
+        PROCESS GRID
+
+  
+    ========================================================= */}
+
+    <div
+      className="
+        grid
+        grid-cols-2
+        gap-2.5
+        sm:grid-cols-2
+        sm:gap-4
+        lg:grid-cols-4
+        lg:gap-5
+      "
+    >
       {processSteps.map((step, idx) => {
         const isCurrent = activeProcess === idx;
 
         return (
           <motion.div
             key={step.num}
-            onMouseEnter={() => setActiveProcess(idx)}
-            onClick={() => setActiveProcess(idx)}
-            whileHover={{ y: -4 }}
-            whileTap={{ scale: 0.99 }}
-            transition={{ duration: 0.2 }}
+
+            /* =================================================
+               HOVER SELECTS — MOBILE + DESKTOP
+            ================================================= */
+
+            onMouseEnter={() => {
+              setActiveProcess(idx);
+            }}
+
+            /* =================================================
+               CLICK / TAP ALSO SELECTS
+            ================================================= */
+
+            onClick={() => {
+              setActiveProcess(idx);
+            }}
+
+            initial={{
+              opacity: 0,
+              y: 20,
+            }}
+
+            whileInView={{
+              opacity: 1,
+              y: 0,
+            }}
+
+            viewport={{
+              once: true,
+              amount: 0.1,
+            }}
+
+            whileHover={{
+              y: -3,
+            }}
+
+            whileTap={{
+              scale: 0.98,
+            }}
+
+            transition={{
+              duration: 0.2,
+            }}
+
             className={`
               group
               relative
-              min-h-[190px]
+              min-h-[215px]
+              w-full
+              min-w-0
               cursor-pointer
               overflow-hidden
               border
               bg-white/65
-              p-4
+              p-3
               backdrop-blur-md
               transition-all
               duration-300
-              sm:min-h-[210px]
+
+              sm:min-h-[215px]
               sm:p-5
+
               lg:min-h-[225px]
+
               ${
                 isCurrent
                   ? "border-blue-400 shadow-xl shadow-blue-500/10 ring-1 ring-blue-500/10"
@@ -1094,32 +1603,48 @@ className="mb-12 py-12 border-t border-b border-slate-200 relative overflow-hidd
               }
             `}
           >
-            {/* Card Glow */}
+            {/* =================================================
+                ACTIVE CARD GLOW
+            ================================================= */}
+
             {isCurrent && (
               <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
+                initial={{
+                  opacity: 0,
+                }}
+                animate={{
+                  opacity: 1,
+                }}
                 className="
                   pointer-events-none
                   absolute
-                  -right-16
-                  -top-16
-                  h-40
-                  w-40
+                  -right-12
+                  -top-12
+                  h-28
+                  w-28
                   rounded-full
                   bg-blue-500/[0.08]
                   blur-3xl
+                  sm:-right-16
+                  sm:-top-16
+                  sm:h-40
+                  sm:w-40
                 "
               />
             )}
 
-            {/* Active Side Line */}
+            {/* =================================================
+                ACTIVE SIDE LINE
+            ================================================= */}
+
             <motion.div
               initial={false}
               animate={{
                 scaleY: isCurrent ? 1 : 0,
               }}
-              transition={{ duration: 0.3 }}
+              transition={{
+                duration: 0.3,
+              }}
               className="
                 absolute
                 bottom-0
@@ -1131,22 +1656,28 @@ className="mb-12 py-12 border-t border-b border-slate-200 relative overflow-hidd
               "
             />
 
-            {/* Background Number */}
+            {/* =================================================
+                BACKGROUND NUMBER
+            ================================================= */}
+
             <span
               className={`
                 pointer-events-none
                 absolute
                 -right-1
-                -top-4
+                -top-3
                 select-none
                 font-mono
-                text-[70px]
+                text-[48px]
                 font-black
                 leading-none
                 tracking-[-0.08em]
                 transition-all
                 duration-300
+
+                sm:-top-4
                 sm:text-[80px]
+
                 ${
                   isCurrent
                     ? "text-blue-600/[0.07]"
@@ -1157,19 +1688,35 @@ className="mb-12 py-12 border-t border-b border-slate-200 relative overflow-hidd
               {step.num}
             </span>
 
-            {/* Step Header */}
-            <div className="relative z-10 mb-7 flex items-center justify-between sm:mb-8">
+            {/* =================================================
+                STEP HEADER
+            ================================================= */}
+
+            <div
+              className="
+                relative
+                z-10
+                mb-5
+                flex
+                items-center
+                justify-between
+                sm:mb-8
+              "
+            >
               <span
                 className={`
                   font-mono
-                  text-[11px]
+                  text-[9px]
                   font-black
-                  tracking-[0.15em]
-                  transition-colors
+                  tracking-[0.12em]
+
+                  sm:text-[11px]
+                  sm:tracking-[0.15em]
+
                   ${
                     isCurrent
                       ? "text-blue-600"
-                      : "text-slate-400 group-hover:text-blue-500"
+                      : "text-slate-400"
                   }
                 `}
               >
@@ -1180,31 +1727,70 @@ className="mb-12 py-12 border-t border-b border-slate-200 relative overflow-hidd
                 className={`
                   h-1.5
                   w-1.5
+                  shrink-0
                   rounded-full
                   transition-all
                   duration-300
+
                   ${
                     isCurrent
                       ? "animate-pulse bg-blue-600 shadow-[0_0_12px_rgba(37,99,235,0.7)]"
-                      : "bg-slate-200 group-hover:bg-blue-300"
+                      : "bg-slate-200"
                   }
                 `}
               />
             </div>
 
-            {/* Content */}
-            <div className="relative z-10">
+            {/* =================================================
+                CONTENT
+            ================================================= */}
 
-              <div className="mb-2 flex items-center gap-2">
-                <span className="h-px w-5 bg-blue-200 transition-all duration-300 group-hover:w-8" />
+            <div
+              className="
+                relative
+                z-10
+                min-w-0
+              "
+            >
+              {/* Phase Label */}
+
+              <div
+                className="
+                  mb-2
+                  flex
+                  min-w-0
+                  items-center
+                  gap-1.5
+                  sm:gap-2
+                "
+              >
+                <span
+                  className="
+                    h-px
+                    w-4
+                    shrink-0
+                    bg-blue-200
+                    transition-all
+                    duration-300
+                    group-hover:w-6
+                    sm:w-5
+                    sm:group-hover:w-8
+                  "
+                />
 
                 <span
                   className={`
+                    min-w-0
+                    truncate
                     font-mono
-                    text-[8px]
+                    text-[6px]
                     font-bold
                     uppercase
-                    tracking-[0.16em]
+                    tracking-[0.12em]
+
+                    sm:text-[8px]
+                    sm:tracking-[0.16em]
+
                     ${
                       isCurrent
                         ? "text-blue-600"
@@ -1216,32 +1802,87 @@ className="mb-12 py-12 border-t border-b border-slate-200 relative overflow-hidd
                 </span>
               </div>
 
+              {/* Title */}
+
               <h4
                 className={`
-                  text-base
+                  break-words
+                  text-[13px]
                   font-black
+                  leading-tight
                   tracking-[-0.02em]
                   transition-colors
+
                   sm:text-lg
+
                   ${
                     isCurrent
                       ? "text-[#0A1128]"
-                      : "text-slate-800 group-hover:text-[#0A1128]"
+                      : "text-slate-800"
                   }
                 `}
               >
                 {step.title}
               </h4>
 
-              <p className="mt-2 max-w-sm text-[11px] font-light leading-[1.65] text-slate-500 sm:text-xs sm:leading-relaxed">
+              {/* Description */}
+
+              <p
+                className="
+                  mt-2
+                  max-w-sm
+                  break-words
+                  text-[9px]
+                  font-light
+                  leading-[1.55]
+                  text-slate-500
+
+                  sm:text-xs
+                  sm:leading-relaxed
+                "
+              >
                 {step.desc}
               </p>
             </div>
 
-            {/* Bottom Metadata */}
-            <div className="absolute bottom-0 left-4 right-4 flex items-center justify-between border-t border-slate-100 py-3 sm:left-5 sm:right-5">
+            {/* =================================================
+                BOTTOM METADATA
+            ================================================= */}
 
-              <span className="font-mono text-[7px] uppercase tracking-[0.16em] text-slate-400 sm:text-[8px]">
+            <div
+              className="
+                absolute
+                bottom-0
+                left-3
+                right-3
+                flex
+                min-w-0
+                items-center
+                justify-between
+                gap-1
+                border-t
+                border-slate-100
+                py-2.5
+
+                sm:left-5
+                sm:right-5
+                sm:py-3
+              "
+            >
+              <span
+                className="
+                  min-w-0
+                  truncate
+                  font-mono
+                  text-[5.5px]
+                  uppercase
+                  tracking-[0.1em]
+                  text-slate-400
+
+                  sm:text-[8px]
+                  sm:tracking-[0.16em]
+                "
+              >
                 NOVAVEY / {step.num}
               </span>
 
@@ -1249,20 +1890,66 @@ className="mb-12 py-12 border-t border-b border-slate-200 relative overflow-hidd
                 {isCurrent ? (
                   <motion.span
                     key="selected"
-                    initial={{ opacity: 0, x: 5 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -5 }}
-                    className="flex items-center gap-1.5 font-mono text-[7px] font-bold uppercase tracking-[0.15em] text-blue-600 sm:text-[8px]"
+                    initial={{
+                      opacity: 0,
+                      x: 5,
+                    }}
+                    animate={{
+                      opacity: 1,
+                      x: 0,
+                    }}
+                    exit={{
+                      opacity: 0,
+                      x: -5,
+                    }}
+                    className="
+                      flex
+                      shrink-0
+                      items-center
+                      gap-1
+                      font-mono
+                      text-[5.5px]
+                      font-bold
+                      uppercase
+                      tracking-[0.1em]
+                      text-blue-600
+
+                      sm:gap-1.5
+                      sm:text-[8px]
+                      sm:tracking-[0.15em]
+                    "
                   >
-                    <span className="h-1 w-1 rounded-full bg-blue-600" />
+                    <span
+                      className="
+                        h-1
+                        w-1
+                        rounded-full
+                        bg-blue-600
+                      "
+                    />
+
                     SELECTED
                   </motion.span>
                 ) : (
                   <motion.span
                     key="ready"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    className="font-mono text-[7px] uppercase tracking-[0.15em] text-slate-300 sm:text-[8px]"
+                    initial={{
+                      opacity: 0,
+                    }}
+                    animate={{
+                      opacity: 1,
+                    }}
+                    className="
+                      shrink-0
+                      font-mono
+                      text-[5.5px]
+                      uppercase
+                      tracking-[0.1em]
+                      text-slate-300
+
+                      sm:text-[8px]
+                      sm:tracking-[0.15em]
+                    "
                   >
                     READY
                   </motion.span>
@@ -1270,14 +1957,19 @@ className="mb-12 py-12 border-t border-b border-slate-200 relative overflow-hidd
               </AnimatePresence>
             </div>
 
-            {/* Mobile Active Indicator */}
+            {/* =================================================
+                ACTIVE BOTTOM INDICATOR
+            ================================================= */}
+
             <motion.div
               initial={false}
               animate={{
                 opacity: isCurrent ? 1 : 0,
                 scaleX: isCurrent ? 1 : 0,
               }}
-              transition={{ duration: 0.3 }}
+              transition={{
+                duration: 0.3,
+              }}
               className="
                 absolute
                 bottom-0
@@ -1286,7 +1978,6 @@ className="mb-12 py-12 border-t border-b border-slate-200 relative overflow-hidd
                 h-[2px]
                 origin-left
                 bg-blue-600
-                sm:hidden
               "
             />
           </motion.div>
@@ -1294,19 +1985,55 @@ className="mb-12 py-12 border-t border-b border-slate-200 relative overflow-hidd
       })}
     </div>
 
-    {/* ================= PROCESS FOOTER ================= */}
-    <div className="mt-6 flex items-center justify-center gap-3 sm:mt-7">
+    {/* =========================================================
+        PROCESS FOOTER
+    ========================================================= */}
 
-      <span className="h-px w-8 bg-slate-200 sm:w-12" />
+    <div
+      className="
+        mt-6
+        flex
+        items-center
+        justify-center
+        gap-2
+        sm:mt-7
+        sm:gap-3
+      "
+    >
+      <span
+        className="
+          h-px
+          w-6
+          bg-slate-200
+          sm:w-12
+        "
+      />
 
-      <span className="font-mono text-[7px] uppercase tracking-[0.2em] text-slate-400 sm:text-[8px]">
+      <span
+        className="
+          whitespace-nowrap
+          font-mono
+          text-[6px]
+          uppercase
+          tracking-[0.14em]
+          text-slate-400
+
+          sm:text-[8px]
+          sm:tracking-[0.2em]
+        "
+      >
         IDEA → STRATEGY → BUILD → GROW
       </span>
 
-      <span className="h-px w-8 bg-slate-200 sm:w-12" />
-
+      <span
+        className="
+          h-px
+          w-6
+          bg-slate-200
+          sm:w-12
+        "
+      />
     </div>
-
   </div>
 </motion.div>
 

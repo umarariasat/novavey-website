@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
   CheckCircle2,
@@ -108,60 +108,85 @@ export default function Contact() {
   };
 
   return (
-    <section className="relative overflow-hidden bg-white text-slate-950">
-
+    <section className="relative w-full overflow-hidden">
       {/* =========================================================
           GLOBAL TECHNOLOGY BACKGROUND
       ========================================================= */}
 
-      <div className="pointer-events-none absolute inset-0">
-
+      <div className="pointer-events-none absolute inset-0 z-0">
         {/* Technical grid */}
         <div
           className="absolute inset-0 opacity-[0.35]"
           style={{
             backgroundImage: `
-              linear-gradient(rgba(37,99,235,0.045) 1px, transparent 1px),
-              linear-gradient(90deg, rgba(37,99,235,0.045) 1px, transparent 1px)
+              linear-gradient(
+                rgba(37,99,235,0.045) 1px,
+                transparent 1px
+              ),
+              linear-gradient(
+                90deg,
+                rgba(37,99,235,0.045) 1px,
+                transparent 1px
+              )
             `,
             backgroundSize: "42px 42px",
           }}
         />
 
         {/* Soft blue atmosphere */}
-        <div className="absolute -top-32 right-[20%] h-[420px] w-[420px] rounded-full bg-blue-500/[0.045] blur-[120px]" />
+        <div className="absolute -top-20 right-[5%] h-[260px] w-[260px] rounded-full bg-blue-500/[0.045] blur-[80px] sm:-top-32 sm:right-[20%] sm:h-[420px] sm:w-[420px] sm:blur-[120px]" />
 
-        <div className="absolute bottom-0 left-[-120px] h-[360px] w-[360px] rounded-full bg-indigo-500/[0.035] blur-[110px]" />
-
+        <div className="absolute bottom-0 left-[-100px] h-[260px] w-[260px] rounded-full bg-indigo-500/[0.035] blur-[80px] sm:left-[-120px] sm:h-[360px] sm:w-[360px] sm:blur-[110px]" />
       </div>
-
 
       {/* =========================================================
           01 — HERO + CONTACT FORM
       ========================================================= */}
 
-      <div className="relative z-10 mx-auto grid max-w-6xl grid-cols-1 items-start gap-10 px-5 pb-10 pt-12 sm:px-6 sm:pt-16 lg:grid-cols-12 lg:gap-12">
+      <div className="relative z-10 mx-auto grid w-full max-w-6xl grid-cols-1 items-start gap-7 overflow-hidden px-4 pb-8 pt-8 sm:gap-10 sm:px-6 sm:pb-10 sm:pt-12 lg:grid-cols-12 lg:gap-12">
+        {/* =====================================================
+            LEFT — INTRO
+        ===================================================== */}
 
-        {/* LEFT — INTRO */}
         <motion.div
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="space-y-5 lg:col-span-5"
+          className="relative space-y-4 sm:space-y-5 lg:col-span-5"
         >
+          {/* Mobile technology PNG */}
+
+          <div className="pointer-events-none absolute -right-20 -top-12 z-0 h-[190px] w-[190px] opacity-[0.13] sm:-right-24 sm:-top-16 sm:h-[250px] sm:w-[250px] sm:opacity-[0.15] lg:hidden">
+            <div className="absolute inset-[20%] rounded-full bg-blue-600/20 blur-[45px]" />
+
+            <div
+              className="h-full w-full bg-blue-600"
+              style={{
+                maskImage: "url('/images/tech.png')",
+                WebkitMaskImage: "url('/images/tech.png')",
+                maskRepeat: "no-repeat",
+                WebkitMaskRepeat: "no-repeat",
+                maskPosition: "center",
+                WebkitMaskPosition: "center",
+                maskSize: "contain",
+                WebkitMaskSize: "contain",
+              }}
+            />
+          </div>
 
           {/* Label */}
-          <div className="inline-flex items-center gap-2 border border-slate-200 bg-slate-50/80 px-3 py-1.5">
+
+          <div className="relative z-10 inline-flex items-center gap-2 border border-slate-200 bg-slate-50/80 px-2.5 py-1.5 sm:px-3">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-blue-600" />
 
-            <span className="font-mono text-[9px] font-bold tracking-[0.18em] text-slate-600">
+            <span className="font-mono text-[8px] font-bold tracking-[0.16em] text-slate-600 sm:text-[9px] sm:tracking-[0.18em]">
               CONTACT / START_PROJECT
             </span>
           </div>
 
-
           {/* Heading */}
-          <h1 className="text-4xl font-black leading-[1.02] tracking-[-0.045em] text-[#0A1128] sm:text-5xl lg:text-[52px]">
+
+          <h1 className="relative z-10 text-3xl font-black leading-[1.03] tracking-[-0.045em] text-[#0A1128] sm:text-5xl lg:text-[52px]">
             Let&apos;s build
             <br />
             <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-500 bg-clip-text text-transparent">
@@ -169,36 +194,35 @@ export default function Contact() {
             </span>
           </h1>
 
-
           {/* Description */}
-          <p className="max-w-md text-sm leading-6 text-slate-600 sm:text-[15px]">
+
+          <p className="relative z-10 max-w-md text-xs leading-5 text-slate-600 sm:text-[15px] sm:leading-6">
             Have an idea, product, or technical challenge?
             Tell us what you are building and start a direct
             conversation with NovaVey.
           </p>
 
-
           {/* Technical note */}
-          <div className="border-t border-slate-200 pt-4">
-            <div className="flex items-center gap-3">
 
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center border border-blue-100 bg-blue-50 text-blue-600">
-                <Sparkles size={16} />
+          <div className="relative z-10 border-t border-slate-200 pt-3 sm:pt-4">
+            <div className="flex items-center gap-2.5 sm:gap-3">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center border border-blue-100 bg-blue-50 text-blue-600 sm:h-9 sm:w-9">
+                <Sparkles size={15} />
               </div>
 
-              <p className="font-mono text-[9px] leading-5 text-slate-500">
+              <p className="font-mono text-[8px] leading-4 text-slate-500 sm:text-[9px] sm:leading-5">
                 DIRECT ENGINEERING ACCESS
                 <br />
                 RESPONSE WITHIN HOURS
               </p>
-
             </div>
           </div>
-
         </motion.div>
 
+        {/* =====================================================
+            RIGHT — FORM
+        ===================================================== */}
 
-        {/* RIGHT — FORM */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -206,29 +230,25 @@ export default function Contact() {
             duration: 0.5,
             delay: 0.1,
           }}
-          className="lg:col-span-7"
+          className="relative z-10 lg:col-span-7"
         >
-
-          <div className="relative border border-slate-200/90 bg-white/90 p-5 shadow-[0_18px_50px_rgba(15,23,42,0.06)] backdrop-blur-sm sm:p-6">
-
+          <div className="relative border border-slate-200/90 bg-white/90 p-3.5 shadow-[0_18px_50px_rgba(15,23,42,0.06)] backdrop-blur-sm sm:p-6">
             {/* Top technical line */}
-            <div className="absolute left-0 top-0 h-[2px] w-20 bg-blue-600" />
 
+            <div className="absolute left-0 top-0 h-[2px] w-16 bg-blue-600 sm:w-20" />
 
             {isSubmitted ? (
-
-              <div className="flex min-h-[330px] flex-col items-center justify-center space-y-4 text-center">
-
-                <div className="flex h-14 w-14 items-center justify-center rounded-full border border-emerald-200 bg-emerald-50 text-emerald-600">
-                  <CheckCircle2 size={27} />
+              <div className="flex min-h-[300px] flex-col items-center justify-center space-y-3 text-center sm:min-h-[330px] sm:space-y-4">
+                <div className="flex h-12 w-12 items-center justify-center rounded-full border border-emerald-200 bg-emerald-50 text-emerald-600 sm:h-14 sm:w-14">
+                  <CheckCircle2 size={24} className="sm:h-[27px] sm:w-[27px]" />
                 </div>
 
                 <div>
-                  <h3 className="text-xl font-black text-[#0A1128]">
+                  <h3 className="text-lg font-black text-[#0A1128] sm:text-xl">
                     Your message is ready.
                   </h3>
 
-                  <p className="mx-auto mt-2 max-w-sm text-xs leading-5 text-slate-500">
+                  <p className="mx-auto mt-2 max-w-sm text-[11px] leading-5 text-slate-500 sm:text-xs">
                     Your project inquiry has been prepared for
                     WhatsApp. Continue the conversation there.
                   </p>
@@ -247,28 +267,24 @@ export default function Contact() {
                       message: "",
                     });
                   }}
-                  className="border border-slate-200 bg-slate-50 px-4 py-2.5 font-mono text-[9px] font-bold tracking-wider text-slate-700 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-600"
+                  className="border border-slate-200 bg-slate-50 px-3.5 py-2.5 font-mono text-[8px] font-bold tracking-wider text-slate-700 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-600 sm:px-4 sm:text-[9px]"
                 >
                   SEND ANOTHER MESSAGE
                 </button>
-
               </div>
-
             ) : (
-
               <form
                 onSubmit={handleSubmit}
-                className="space-y-4"
+                className="space-y-3 sm:space-y-4"
                 noValidate
               >
-
                 {/* NAME + EMAIL */}
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
 
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <div>
                     <label
                       htmlFor="contact-name"
-                      className="mb-1.5 block font-mono text-[9px] font-bold tracking-wider text-slate-600"
+                      className="mb-1.5 block font-mono text-[8px] font-bold tracking-wider text-slate-600 sm:text-[9px]"
                     >
                       YOUR NAME *
                     </label>
@@ -284,15 +300,14 @@ export default function Contact() {
                           name: e.target.value,
                         })
                       }
-                      className="w-full border border-slate-200 bg-slate-50/60 px-3 py-2.5 text-xs text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-600/10"
+                      className="w-full border border-slate-200 bg-slate-50/60 px-2.5 py-2.5 text-[11px] text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-600/10 sm:px-3 sm:text-xs"
                     />
                   </div>
-
 
                   <div>
                     <label
                       htmlFor="contact-email"
-                      className="mb-1.5 block font-mono text-[9px] font-bold tracking-wider text-slate-600"
+                      className="mb-1.5 block font-mono text-[8px] font-bold tracking-wider text-slate-600 sm:text-[9px]"
                     >
                       WORK EMAIL *
                     </label>
@@ -308,24 +323,20 @@ export default function Contact() {
                           email: e.target.value,
                         })
                       }
-                      className="w-full border border-slate-200 bg-slate-50/60 px-3 py-2.5 text-xs text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-600/10"
+                      className="w-full border border-slate-200 bg-slate-50/60 px-2.5 py-2.5 text-[11px] text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-600/10 sm:px-3 sm:text-xs"
                     />
                   </div>
-
                 </div>
 
-
                 {/* SERVICE */}
-                <div>
 
-                  <label className="mb-1.5 block font-mono text-[9px] font-bold tracking-wider text-slate-600">
+                <div>
+                  <label className="mb-1.5 block font-mono text-[8px] font-bold tracking-wider text-slate-600 sm:text-[9px]">
                     WHAT ARE YOU BUILDING?
                   </label>
 
-                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-
+                  <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4 sm:gap-2">
                     {services.map((srv) => (
-
                       <button
                         type="button"
                         key={srv}
@@ -335,7 +346,7 @@ export default function Contact() {
                             service: srv,
                           })
                         }
-                        className={`border px-2 py-2.5 font-mono text-[9px] font-bold transition ${
+                        className={`min-w-0 border px-1.5 py-2.5 font-mono text-[8px] font-bold leading-tight transition sm:px-2 sm:text-[9px] ${
                           formData.service === srv
                             ? "border-blue-600 bg-blue-600 text-white"
                             : "border-slate-200 bg-slate-50/60 text-slate-600 hover:border-blue-200 hover:bg-blue-50/50"
@@ -343,20 +354,16 @@ export default function Contact() {
                       >
                         {srv}
                       </button>
-
                     ))}
-
                   </div>
-
                 </div>
 
-
                 {/* MESSAGE */}
-                <div>
 
+                <div>
                   <label
                     htmlFor="project-details"
-                    className="mb-1.5 block font-mono text-[9px] font-bold tracking-wider text-slate-600"
+                    className="mb-1.5 block font-mono text-[8px] font-bold tracking-wider text-slate-600 sm:text-[9px]"
                   >
                     PROJECT DETAILS *
                   </label>
@@ -372,18 +379,16 @@ export default function Contact() {
                         message: e.target.value,
                       })
                     }
-                    className="w-full resize-none border border-slate-200 bg-slate-50/60 p-3 text-xs leading-5 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-600/10"
+                    className="w-full resize-none border border-slate-200 bg-slate-50/60 p-2.5 text-[11px] leading-5 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-600/10 sm:p-3 sm:text-xs"
                   />
-
                 </div>
 
-
                 {/* TIMELINE */}
-                <div>
 
+                <div>
                   <label
                     htmlFor="timeline"
-                    className="mb-1.5 block font-mono text-[9px] font-bold tracking-wider text-slate-600"
+                    className="mb-1.5 block font-mono text-[8px] font-bold tracking-wider text-slate-600 sm:text-[9px]"
                   >
                     TIMELINE
                   </label>
@@ -397,7 +402,7 @@ export default function Contact() {
                         timeline: e.target.value,
                       })
                     }
-                    className="w-full cursor-pointer border border-slate-200 bg-slate-50/60 px-3 py-2.5 text-xs text-slate-800 outline-none transition focus:border-blue-600 focus:bg-white"
+                    className="w-full cursor-pointer border border-slate-200 bg-slate-50/60 px-2.5 py-2.5 text-[11px] text-slate-800 outline-none transition focus:border-blue-600 focus:bg-white sm:px-3 sm:text-xs"
                   >
                     {timelines.map((t) => (
                       <option key={t} value={t}>
@@ -405,24 +410,22 @@ export default function Contact() {
                       </option>
                     ))}
                   </select>
-
                 </div>
 
-
                 {/* ERROR */}
+
                 {validationError && (
                   <div
-                    className="border border-red-200 bg-red-50 px-3 py-2.5 font-mono text-[9px] text-red-600"
+                    className="border border-red-200 bg-red-50 px-2.5 py-2.5 font-mono text-[8px] leading-4 text-red-600 sm:text-[9px]"
                     role="alert"
                   >
                     {validationError}
                   </div>
                 )}
 
-
                 {/* SUBMIT */}
-                <div className="flex items-center justify-between gap-3 border-t border-slate-100 pt-3">
 
+                <div className="flex flex-col gap-2 border-t border-slate-100 pt-3 sm:flex-row sm:items-center sm:justify-between">
                   <span className="hidden font-mono text-[8px] tracking-wider text-slate-400 sm:block">
                     SECURE WHATSAPP REDIRECT
                   </span>
@@ -430,12 +433,12 @@ export default function Contact() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="ml-auto inline-flex w-full items-center justify-center gap-2 bg-blue-600 px-5 py-3 font-mono text-[9px] font-bold tracking-[0.12em] text-white shadow-lg shadow-blue-600/15 transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+                    className="inline-flex w-full items-center justify-center gap-2 bg-blue-600 px-4 py-3 font-mono text-[8px] font-bold tracking-[0.1em] text-white shadow-lg shadow-blue-600/15 transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:px-5 sm:text-[9px]"
                   >
                     {isSubmitting ? (
                       <>
                         <Loader2
-                          size={13}
+                          size={12}
                           className="animate-spin"
                         />
                         CONNECTING...
@@ -447,61 +450,57 @@ export default function Contact() {
                       </>
                     )}
                   </button>
-
                 </div>
-
               </form>
-
             )}
-
           </div>
-
         </motion.div>
-
       </div>
-
-
- 
 
       {/* =========================================================
           03 — FAQ / TECHNOLOGY CORE
       ========================================================= */}
 
       <section className="relative overflow-hidden border-t border-slate-200/70">
-
         {/* =====================================================
             TECHNOLOGY BACKGROUND
         ===================================================== */}
 
-        <div className="pointer-events-none absolute inset-0">
-
+        <div className="pointer-events-none absolute inset-0 z-0">
           {/* Grid */}
+
           <div
             className="absolute inset-0 opacity-[0.4]"
             style={{
               backgroundImage: `
-                linear-gradient(rgba(37,99,235,0.045) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(37,99,235,0.045) 1px, transparent 1px)
+                linear-gradient(
+                  rgba(37,99,235,0.045) 1px,
+                  transparent 1px
+                ),
+                linear-gradient(
+                  90deg,
+                  rgba(37,99,235,0.045) 1px,
+                  transparent 1px
+                )
               `,
               backgroundSize: "38px 38px",
             }}
           />
 
-
           {/* =================================================
-              VISIBLE TECHNOLOGY CORE
-              RIGHT SIDE
+              TECHNOLOGY CORE
+              MOBILE + TABLET + DESKTOP
           ================================================= */}
 
-          <div className="absolute -right-[120px] top-1/2 hidden h-[520px] w-[520px] -translate-y-1/2 lg:block">
-
+          <div className="absolute -right-[115px] top-[20%] h-[300px] w-[300px] -translate-y-1/2 opacity-50 sm:-right-[105px] sm:top-[25%] sm:h-[380px] sm:w-[380px] sm:opacity-60 lg:-right-[120px] lg:top-1/2 lg:h-[520px] lg:w-[520px] lg:opacity-100">
             {/* Core glow */}
-            <div className="absolute inset-[80px] rounded-full bg-blue-600/[0.075] blur-[90px]" />
 
-            <div className="absolute inset-[145px] rounded-full bg-indigo-600/[0.045] blur-[60px]" />
+            <div className="absolute inset-[55px] rounded-full bg-blue-600/[0.075] blur-[65px] sm:inset-[80px] sm:blur-[90px]" />
 
+            <div className="absolute inset-[105px] rounded-full bg-indigo-600/[0.045] blur-[45px] sm:inset-[145px] sm:blur-[60px]" />
 
             {/* Outer technical ring */}
+
             <motion.div
               animate={{ rotate: 360 }}
               transition={{
@@ -512,8 +511,8 @@ export default function Contact() {
               className="absolute inset-0 rounded-full border border-blue-600/[0.16]"
             />
 
-
             {/* Dashed ring */}
+
             <motion.div
               animate={{ rotate: -360 }}
               transition={{
@@ -521,11 +520,11 @@ export default function Contact() {
                 repeat: Infinity,
                 ease: "linear",
               }}
-              className="absolute inset-[55px] rounded-full border border-dashed border-indigo-600/[0.18]"
+              className="absolute inset-[32px] rounded-full border border-dashed border-indigo-600/[0.18] sm:inset-[55px]"
             />
 
-
             {/* Inner ring */}
+
             <motion.div
               animate={{ rotate: 360 }}
               transition={{
@@ -533,13 +532,34 @@ export default function Contact() {
                 repeat: Infinity,
                 ease: "linear",
               }}
-              className="absolute inset-[110px] rounded-full border border-sky-600/[0.14]"
+              className="absolute inset-[65px] rounded-full border border-sky-600/[0.14] sm:inset-[110px]"
             />
 
+            {/* =================================================
+                PNG / TECHNOLOGY IMAGE
+            ================================================= */}
 
-            {/* Small inner square */}
-            <div className="absolute inset-[155px] flex items-center justify-center">
+            <div className="absolute inset-[75px] flex items-center justify-center sm:inset-[120px]">
+              <div
+                className="h-full w-full bg-blue-600/[0.22]"
+                style={{
+                  maskImage: "url('/images/tech.png')",
+                  WebkitMaskImage: "url('/images/tech.png')",
+                  maskRepeat: "no-repeat",
+                  WebkitMaskRepeat: "no-repeat",
+                  maskPosition: "center",
+                  WebkitMaskPosition: "center",
+                  maskSize: "contain",
+                  WebkitMaskSize: "contain",
+                }}
+              />
+            </div>
 
+            {/* =================================================
+                CPU CORE
+            ================================================= */}
+
+            <div className="absolute inset-[90px] flex items-center justify-center sm:inset-[145px]">
               <motion.div
                 animate={{
                   scale: [1, 1.035, 1],
@@ -552,7 +572,6 @@ export default function Contact() {
                 }}
                 className="relative h-full w-full"
               >
-
                 <svg
                   viewBox="0 0 256 256"
                   className="h-full w-full text-blue-700 drop-shadow-[0_0_22px_rgba(37,99,235,0.25)]"
@@ -560,8 +579,8 @@ export default function Contact() {
                   stroke="currentColor"
                   strokeWidth="2"
                 >
-
                   {/* CPU */}
+
                   <rect
                     x="72"
                     y="72"
@@ -571,6 +590,7 @@ export default function Contact() {
                   />
 
                   {/* Inner */}
+
                   <rect
                     x="96"
                     y="96"
@@ -580,6 +600,7 @@ export default function Contact() {
                   />
 
                   {/* Top pins */}
+
                   <path d="M96 72V48" />
                   <path d="M112 72V40" />
                   <path d="M128 72V32" />
@@ -587,6 +608,7 @@ export default function Contact() {
                   <path d="M160 72V48" />
 
                   {/* Bottom pins */}
+
                   <path d="M96 184V208" />
                   <path d="M112 184V216" />
                   <path d="M128 184V224" />
@@ -594,6 +616,7 @@ export default function Contact() {
                   <path d="M160 184V208" />
 
                   {/* Left pins */}
+
                   <path d="M72 96H48" />
                   <path d="M72 112H40" />
                   <path d="M72 128H32" />
@@ -601,6 +624,7 @@ export default function Contact() {
                   <path d="M72 160H48" />
 
                   {/* Right pins */}
+
                   <path d="M184 96H208" />
                   <path d="M184 112H216" />
                   <path d="M184 128H224" />
@@ -608,6 +632,7 @@ export default function Contact() {
                   <path d="M184 160H208" />
 
                   {/* Core */}
+
                   <circle
                     cx="128"
                     cy="128"
@@ -616,19 +641,18 @@ export default function Contact() {
                   />
 
                   {/* Core connections */}
+
                   <path d="M128 116V104" />
                   <path d="M128 140V152" />
                   <path d="M116 128H104" />
                   <path d="M140 128H152" />
-
                 </svg>
-
               </motion.div>
-
             </div>
 
-
-            {/* Orbit nodes */}
+            {/* =================================================
+                ORBIT NODES
+            ================================================= */}
 
             <motion.div
               animate={{ rotate: 360 }}
@@ -639,54 +663,50 @@ export default function Contact() {
               }}
               className="absolute inset-0"
             >
+              <span className="absolute left-1/2 top-[-2px] h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-blue-600/70 shadow-[0_0_12px_rgba(37,99,235,0.6)] sm:h-2 sm:w-2" />
 
-              <span className="absolute left-1/2 top-[-2px] h-2 w-2 -translate-x-1/2 rounded-full bg-blue-600/70 shadow-[0_0_16px_rgba(37,99,235,0.6)]" />
+              <span className="absolute bottom-[-2px] left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-indigo-600/60 shadow-[0_0_12px_rgba(79,70,229,0.5)] sm:h-2 sm:w-2" />
 
-              <span className="absolute bottom-[-2px] left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-indigo-600/60 shadow-[0_0_16px_rgba(79,70,229,0.5)]" />
+              <span className="absolute left-[-2px] top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-sky-600/60 sm:h-2 sm:w-2" />
 
-              <span className="absolute left-[-2px] top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-sky-600/60" />
-
-              <span className="absolute right-[-2px] top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-blue-600/60" />
-
+              <span className="absolute right-[-2px] top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-blue-600/60 sm:h-2 sm:w-2" />
             </motion.div>
 
-
-            {/* Technical crosshair */}
+            {/* Crosshair */}
 
             <div className="absolute left-1/2 top-1/2 h-px w-full -translate-x-1/2 bg-gradient-to-r from-transparent via-blue-600/10 to-transparent" />
 
             <div className="absolute left-1/2 top-1/2 h-full w-px -translate-y-1/2 bg-gradient-to-b from-transparent via-blue-600/10 to-transparent" />
 
+            {/* Floating labels */}
 
-            {/* Floating data labels */}
-
-            <div className="absolute right-[13%] top-[22%] font-mono text-[7px] tracking-[0.16em] text-blue-600/35">
+            <div className="absolute right-[13%] top-[22%] font-mono text-[6px] tracking-[0.14em] text-blue-600/35 sm:text-[7px]">
               CORE_01
             </div>
 
-            <div className="absolute bottom-[24%] left-[10%] font-mono text-[7px] tracking-[0.16em] text-indigo-600/35">
+            <div className="absolute bottom-[24%] left-[10%] font-mono text-[6px] tracking-[0.14em] text-indigo-600/35 sm:text-[7px]">
               NODE_ACTIVE
             </div>
 
-            <div className="absolute bottom-[16%] right-[20%] font-mono text-[7px] tracking-[0.16em] text-slate-400/50">
+            <div className="absolute bottom-[16%] right-[20%] font-mono text-[6px] tracking-[0.14em] text-slate-400/50 sm:text-[7px]">
               SYS_03
             </div>
-
           </div>
 
-
           {/* Desktop fade over core */}
+
           <div className="absolute inset-y-0 right-0 hidden w-[48%] bg-gradient-to-r from-white via-white/60 to-transparent lg:block" />
 
-        </div>
+          {/* Mobile soft fade */}
 
+          <div className="absolute right-0 top-0 h-[55%] w-[45%] bg-gradient-to-l from-white/30 to-transparent sm:w-[40%] lg:hidden" />
+        </div>
 
         {/* =====================================================
             FAQ CONTENT
         ===================================================== */}
 
-        <div className="relative z-10 mx-auto max-w-6xl px-5 py-10 sm:px-6 sm:py-12 lg:py-14">
-
+        <div className="relative z-10 mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12 lg:py-14">
           {/* HEADER */}
 
           <motion.div
@@ -704,52 +724,42 @@ export default function Contact() {
             transition={{
               duration: 0.6,
             }}
-            className="mb-6 max-w-xl"
+            className="mb-5 max-w-xl sm:mb-6"
           >
-
             <div className="mb-2 flex items-center gap-2">
-
-              <span className="font-mono text-[9px] font-bold tracking-[0.2em] text-blue-600">
+              <span className="font-mono text-[8px] font-bold tracking-[0.18em] text-blue-600 sm:text-[9px]">
                 [03]
               </span>
 
-              <span className="h-px w-6 bg-blue-300" />
+              <span className="h-px w-5 bg-blue-300 sm:w-6" />
 
-              <span className="font-mono text-[9px] font-bold tracking-[0.18em] text-slate-400">
+              <span className="font-mono text-[8px] font-bold tracking-[0.16em] text-slate-400 sm:text-[9px] sm:tracking-[0.18em]">
                 FAQ / SYSTEM_CORE
               </span>
-
             </div>
 
-
-            <h2 className="text-3xl font-black tracking-[-0.045em] text-[#0A1128] sm:text-4xl md:text-[42px]">
+            <h2 className="text-2xl font-black tracking-[-0.045em] text-[#0A1128] sm:text-4xl md:text-[42px]">
               Common{" "}
               <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-500 bg-clip-text text-transparent">
                 questions.
               </span>
             </h2>
 
-
-            <p className="mt-2 max-w-lg text-xs leading-5 text-slate-500 sm:text-sm">
+            <p className="mt-1.5 max-w-lg text-[11px] leading-5 text-slate-500 sm:mt-2 sm:text-sm">
               Straightforward answers about our technology,
               development process, and how we work with clients.
             </p>
-
           </motion.div>
-
 
           {/* =================================================
               FAQ + CTA
           ================================================= */}
 
-          <div className="relative grid gap-3 lg:max-w-[760px]">
+          <div className="relative grid gap-2.5 sm:gap-3 lg:max-w-[760px]">
+            {/* FAQ QUESTIONS */}
 
-            {/* 4 FAQ QUESTIONS */}
-
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3">
               {faqs.map((faq, idx) => {
-
                 const isOpen = openFaq === idx;
 
                 return (
@@ -776,7 +786,6 @@ export default function Contact() {
                         : "border-slate-200/80 bg-white/80 hover:border-blue-300 hover:bg-white/95"
                     }`}
                   >
-
                     {/* Active edge */}
 
                     <div
@@ -787,24 +796,19 @@ export default function Contact() {
                       }`}
                     />
 
-
                     {/* Question */}
 
                     <button
                       type="button"
                       aria-expanded={isOpen}
                       onClick={() =>
-                        setOpenFaq(
-                          isOpen ? null : idx
-                        )
+                        setOpenFaq(isOpen ? null : idx)
                       }
-                      className="flex min-h-[76px] w-full items-center justify-between gap-3 px-4 py-3.5 text-left"
+                      className="flex min-h-[68px] w-full items-center justify-between gap-2 px-3 py-3 text-left sm:min-h-[76px] sm:gap-3 sm:px-4 sm:py-3.5"
                     >
-
-                      <div className="flex min-w-0 items-start gap-3">
-
+                      <div className="flex min-w-0 items-start gap-2.5 sm:gap-3">
                         <span
-                          className={`mt-0.5 shrink-0 font-mono text-[9px] font-bold tracking-widest ${
+                          className={`mt-0.5 shrink-0 font-mono text-[8px] font-bold tracking-widest sm:text-[9px] ${
                             isOpen
                               ? "text-blue-600"
                               : "text-slate-300"
@@ -814,7 +818,7 @@ export default function Contact() {
                         </span>
 
                         <span
-                          className={`text-xs font-bold leading-5 ${
+                          className={`text-[11px] font-bold leading-5 sm:text-xs ${
                             isOpen
                               ? "text-[#0A1128]"
                               : "text-slate-700"
@@ -822,35 +826,29 @@ export default function Contact() {
                         >
                           {faq.q}
                         </span>
-
                       </div>
-
 
                       {/* Plus / Minus */}
 
                       <span
-                        className={`flex h-6 w-6 shrink-0 items-center justify-center border transition-all ${
+                        className={`flex h-5 w-5 shrink-0 items-center justify-center border transition-all sm:h-6 sm:w-6 ${
                           isOpen
                             ? "border-blue-200 bg-blue-50 text-blue-600"
                             : "border-slate-200 bg-slate-50 text-slate-400 group-hover:border-blue-200 group-hover:text-blue-600"
                         }`}
                       >
                         {isOpen ? (
-                          <Minus size={11} />
+                          <Minus size={10} />
                         ) : (
-                          <Plus size={11} />
+                          <Plus size={10} />
                         )}
                       </span>
-
                     </button>
-
 
                     {/* Answer */}
 
                     <AnimatePresence initial={false}>
-
                       {isOpen && (
-
                         <motion.div
                           initial={{
                             height: 0,
@@ -870,27 +868,18 @@ export default function Contact() {
                           }}
                           className="overflow-hidden"
                         >
-
-                          <div className="border-t border-slate-100 px-4 pb-4 pl-[42px] pt-3">
-
-                            <p className="text-[11px] leading-5 text-slate-500">
+                          <div className="border-t border-slate-100 px-3 pb-3 pl-[34px] pt-2.5 sm:px-4 sm:pb-4 sm:pl-[42px] sm:pt-3">
+                            <p className="text-[10px] leading-5 text-slate-500 sm:text-[11px]">
                               {faq.a}
                             </p>
-
                           </div>
-
                         </motion.div>
-
                       )}
-
                     </AnimatePresence>
-
                   </motion.div>
                 );
               })}
-
             </div>
-
 
             {/* =================================================
                 ASK QUESTION CTA
@@ -914,34 +903,28 @@ export default function Contact() {
               }}
               className="relative overflow-hidden border border-blue-100 bg-white/80 backdrop-blur-sm"
             >
-
               {/* Accent */}
+
               <div className="absolute left-0 top-0 h-full w-[2px] bg-blue-600" />
 
-              <div className="flex flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-5">
-
+              <div className="flex flex-col gap-3 px-3.5 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5 sm:py-3.5">
                 {/* Left content */}
 
-                <div className="flex items-center gap-3">
-
+                <div className="flex items-center gap-2.5 sm:gap-3">
                   <div className="flex h-8 w-8 shrink-0 items-center justify-center border border-blue-100 bg-blue-50 text-blue-600">
-                    <MessageCircle size={15} />
+                    <MessageCircle size={14} />
                   </div>
 
                   <div>
-
-                    <p className="font-mono text-[8px] font-bold tracking-[0.15em] text-blue-600">
+                    <p className="font-mono text-[7px] font-bold tracking-[0.14em] text-blue-600 sm:text-[8px] sm:tracking-[0.15em]">
                       DIRECT_CHANNEL
                     </p>
 
-                    <p className="mt-0.5 text-xs font-bold text-[#0A1128]">
+                    <p className="mt-0.5 text-[11px] font-bold text-[#0A1128] sm:text-xs">
                       Still have a question?
                     </p>
-
                   </div>
-
                 </div>
-
 
                 {/* Right CTA */}
 
@@ -949,45 +932,34 @@ export default function Contact() {
                   href="https://wa.me/923245586365?text=Hello%20NovaVey%20Tech%2C%20I%20have%20a%20question%20about%20your%20services"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center justify-center gap-2 border border-blue-200 bg-blue-50 px-4 py-2.5 font-mono text-[8px] font-bold tracking-[0.14em] text-blue-700 transition-all duration-300 hover:border-blue-500 hover:bg-blue-600 hover:text-white"
+                  className="group inline-flex w-full items-center justify-center gap-2 border border-blue-200 bg-blue-50 px-3 py-2.5 font-mono text-[7px] font-bold tracking-[0.12em] text-blue-700 transition-all duration-300 hover:border-blue-500 hover:bg-blue-600 hover:text-white sm:w-auto sm:px-4 sm:text-[8px] sm:tracking-[0.14em]"
                 >
-
                   <MessageCircle
-                    size={13}
+                    size={12}
                     className="transition-transform duration-300 group-hover:scale-110"
                   />
 
-                  <span>
-                    ASK YOUR QUESTION
-                  </span>
+                  <span>ASK YOUR QUESTION</span>
 
                   <ArrowRight
-                    size={12}
+                    size={11}
                     className="transition-transform duration-300 group-hover:translate-x-0.5"
                   />
-
                 </a>
-
               </div>
-
             </motion.div>
-
           </div>
-
 
           {/* =================================================
               TECHNICAL STATUS
           ================================================= */}
 
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/70 pt-3">
-
-            <span className="font-mono text-[7px] tracking-[0.18em] text-slate-400">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/70 pt-3 sm:mt-5">
+            <span className="font-mono text-[6px] tracking-[0.16em] text-slate-400 sm:text-[7px] sm:tracking-[0.18em]">
               NOVAVEY / SYSTEM_CORE / FAQ_DATABASE
             </span>
 
-
-            <div className="flex items-center gap-3">
-
+            <div className="flex items-center gap-2.5 sm:gap-3">
               <span className="hidden font-mono text-[7px] tracking-[0.16em] text-slate-300 sm:inline">
                 AI
               </span>
@@ -1000,22 +972,14 @@ export default function Contact() {
                 CLOUD
               </span>
 
-              <span className="flex items-center gap-1.5 font-mono text-[7px] font-bold tracking-[0.16em] text-blue-600">
-
+              <span className="flex items-center gap-1 font-mono text-[6px] font-bold tracking-[0.14em] text-blue-600 sm:gap-1.5 sm:text-[7px] sm:tracking-[0.16em]">
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-blue-600" />
-
                 SYSTEM_READY
-
               </span>
-
             </div>
-
           </div>
-
         </div>
-
       </section>
-
     </section>
   );
 }

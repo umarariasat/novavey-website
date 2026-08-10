@@ -661,13 +661,14 @@ const slideVariants: Variants = {
                 <span className="flex items-center gap-1.5 text-emerald-400">
                   <ShieldCheck size={14} /> NovaVey Certified
                 </span>
-                <button
-                  onClick={() => handleWhatsAppRedirect(currentData.title)}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-sans font-bold shadow-lg shadow-emerald-600/30 hover:bg-emerald-500 transition active:scale-95"
-                >
-                  <MessageCircle size={16} />
-                  {currentData.ctaText} on WhatsApp
-                </button>
+               <button
+  type="button"
+  onClick={() => handleWhatsAppRedirect(currentData.title)}
+  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0052FF] via-indigo-600 to-sky-600 px-5 py-3 text-xs font-bold text-white shadow-lg shadow-blue-600/25 transition-all duration-300 hover:from-blue-700 hover:via-indigo-700 hover:to-sky-700 active:scale-[0.97] sm:w-auto"
+>
+  <MessageCircle size={17} />
+  <span>{currentData.ctaText} on WhatsApp</span>
+</button>
               </div>
             </div>
           </motion.div>

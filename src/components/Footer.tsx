@@ -1,164 +1,332 @@
+
 "use client";
 
 import Link from "next/link";
 import {
   Mail,
   ShieldCheck,
-  Globe,
   Share2,
   Camera,
+  MessageCircle,
 } from "lucide-react";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
+  const handleWhatsApp = () => {
+    const phoneNumber = "923245586365";
+
+    const message = encodeURIComponent(
+      "Hi NovaVey Tech, I would like to know more about your services."
+    );
+
+    window.open(
+      `https://wa.me/${phoneNumber}?text=${message}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
+  };
+
   return (
-    <footer className="relative overflow-hidden bg-white text-slate-800 font-sans border-t border-slate-200">
-      {/* Background Precision Grid & Clean Glow */}
+    <footer className="relative w-full overflow-hidden border-t border-slate-200 bg-white text-slate-900">
+      {/* =====================================================
+          BACKGROUND PRECISION GRID
+      ===================================================== */}
       <div
-        className="absolute inset-0 opacity-[0.03] pointer-events-none"
+        className="pointer-events-none absolute inset-0 opacity-[0.035]"
         style={{
           backgroundImage: `
-          linear-gradient(rgba(37, 99, 235, 0.2) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(37, 99, 235, 0.2) 1px, transparent 1px)
+            linear-gradient(rgba(37, 99, 235, 0.2) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(37, 99, 235, 0.2) 1px, transparent 1px)
           `,
           backgroundSize: "32px 32px",
         }}
       />
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[500px] h-[300px] bg-gradient-to-t from-blue-500/5 via-indigo-500/5 to-transparent blur-[120px] rounded-full pointer-events-none" />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-6 pt-16 sm:pt-20 pb-12 lg:px-8">
-        
-        {/* Main Footer Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 sm:gap-12 pb-16 border-b border-slate-200">
-          
-          {/* Brand & Mission Column */}
-          <div className="sm:col-span-2 space-y-4">
-            <div className="inline-flex items-center gap-2 rounded-md bg-blue-50 border-l-2 border-blue-600 py-1 pl-3 pr-3.5 text-xs font-mono font-bold tracking-wider text-blue-700 uppercase">
-              <span className="text-[10px] text-blue-500">[SYS_OK]</span>
-              <span>NOVAVEY_TECH</span>
+      {/* Soft Blue Glow */}
+      <div className="pointer-events-none absolute left-1/2 top-0 h-64 w-64 -translate-x-1/2 rounded-full bg-blue-500/5 blur-3xl" />
+
+      {/* =====================================================
+          FOOTER CONTENT
+      ===================================================== */}
+      <div className="relative z-10 mx-auto max-w-7xl px-5 py-12 sm:px-6 sm:py-16 lg:px-8">
+
+        {/* =====================================================
+            MAIN FOOTER GRID
+        ===================================================== */}
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 border-b border-slate-200 pb-12 sm:gap-x-10 sm:gap-y-12 lg:grid-cols-5 lg:gap-12 lg:pb-14">
+
+          {/* =================================================
+              BRAND & MISSION
+          ================================================= */}
+          <div className="col-span-2 space-y-4 lg:col-span-2">
+
+            {/* System Badge */}
+            <div className="inline-flex max-w-full items-center gap-2 rounded-md border-l-2 border-blue-600 bg-blue-50 px-3 py-1.5 text-xs font-mono font-bold uppercase tracking-wider text-blue-700">
+              <span className="shrink-0 text-[10px] text-blue-500">
+                [SYS_OK]
+              </span>
+
+              <span className="truncate">
+                NOVAVEY_TECH
+              </span>
             </div>
 
-            <h3 className="text-xl font-black text-slate-900 tracking-tight font-mono">
+            {/* Brand Name */}
+            <h3 className="text-xl font-black tracking-tight text-slate-900 sm:text-2xl">
               NOVAVEY TECH
             </h3>
 
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-sm">
-              Engineering high-performance web applications, robust mobile systems, and scalable AI infrastructure for modern enterprises.
+            {/* Description */}
+            <p className="max-w-md text-xs leading-relaxed text-slate-600 sm:text-sm">
+              Engineering high-performance web applications, robust mobile
+              systems, and scalable AI infrastructure for modern enterprises.
             </p>
 
-            <div className="pt-2 flex items-center gap-3">
-              <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
-              <span className="text-[11px] font-mono text-slate-500">All Core Systems Operational</span>
+            {/* System Status */}
+            <div className="flex items-center gap-3 pt-2">
+              <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-emerald-500" />
+
+              <span className="text-[10px] font-mono text-slate-500 sm:text-[11px]">
+                All Core Systems Operational
+              </span>
             </div>
           </div>
 
-          {/* Navigation Links: Solutions */}
-          <div className="space-y-4">
+          {/* =================================================
+              SOLUTIONS
+          ================================================= */}
+          <div className="col-span-1 space-y-4">
+
             <h4 className="text-xs font-mono font-bold uppercase tracking-widest text-blue-600">
               // Solutions
             </h4>
-            <ul className="space-y-2.5 text-xs font-medium">
+
+            <ul className="space-y-3 text-xs font-medium">
+
               <li>
-                <Link href="#services" className="text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5 group">
-                  <span className="text-blue-600 group-hover:translate-x-0.5 transition-transform shrink-0">›</span> Web Development
+                <Link
+                  href="#services"
+                  className="group flex items-center gap-2 text-slate-600 transition hover:text-slate-900"
+                >
+                  <span className="text-blue-600 transition-transform group-hover:translate-x-0.5">
+                    ›
+                  </span>
+
+                  <span>
+                    Web Development
+                  </span>
                 </Link>
               </li>
+
               <li>
-                <Link href="#services" className="text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5 group">
-                  <span className="text-blue-600 group-hover:translate-x-0.5 transition-transform shrink-0">›</span> Mobile App Systems
+                <Link
+                  href="#services"
+                  className="group flex items-center gap-2 text-slate-600 transition hover:text-slate-900"
+                >
+                  <span className="text-blue-600 transition-transform group-hover:translate-x-0.5">
+                    ›
+                  </span>
+
+                  <span>
+                    Mobile App Systems
+                  </span>
                 </Link>
               </li>
+
               <li>
-                <Link href="#services" className="text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5 group">
-                  <span className="text-blue-600 group-hover:translate-x-0.5 transition-transform shrink-0">›</span> Artificial Intelligence
+                <Link
+                  href="#services"
+                  className="group flex items-center gap-2 text-slate-600 transition hover:text-slate-900"
+                >
+                  <span className="text-blue-600 transition-transform group-hover:translate-x-0.5">
+                    ›
+                  </span>
+
+                  <span>
+                    Artificial Intelligence
+                  </span>
                 </Link>
               </li>
+
               <li>
-                <Link href="#services" className="text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5 group">
-                  <span className="text-blue-600 group-hover:translate-x-0.5 transition-transform shrink-0">›</span> Cloud & DevOps
+                <Link
+                  href="#services"
+                  className="group flex items-center gap-2 text-slate-600 transition hover:text-slate-900"
+                >
+                  <span className="text-blue-600 transition-transform group-hover:translate-x-0.5">
+                    ›
+                  </span>
+
+                  <span>
+                    Cloud & DevOps
+                  </span>
                 </Link>
               </li>
+
             </ul>
           </div>
 
-          {/* Navigation Links: Quick Links */}
-          <div className="space-y-4">
+          {/* =================================================
+              NAVIGATION
+          ================================================= */}
+          <div className="col-span-1 space-y-4">
+
             <h4 className="text-xs font-mono font-bold uppercase tracking-widest text-blue-600">
               // Navigation
             </h4>
-            <ul className="space-y-2.5 text-xs font-medium">
+
+            <ul className="space-y-3 text-xs font-medium">
+
               <li>
-                <Link href="#services" className="text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5 group">
-                  <span className="text-blue-600 group-hover:translate-x-0.5 transition-transform shrink-0">›</span> Core Services
+                <Link
+                  href="#services"
+                  className="group flex items-center gap-2 text-slate-600 transition hover:text-slate-900"
+                >
+                  <span className="text-blue-600 transition-transform group-hover:translate-x-0.5">
+                    ›
+                  </span>
+
+                  <span>
+                    Core Services
+                  </span>
                 </Link>
               </li>
+
               <li>
-                <Link href="#vision" className="text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5 group">
-                  <span className="text-blue-600 group-hover:translate-x-0.5 transition-transform shrink-0">›</span> Vision & System
+                <Link
+                  href="#vision"
+                  className="group flex items-center gap-2 text-slate-600 transition hover:text-slate-900"
+                >
+                  <span className="text-blue-600 transition-transform group-hover:translate-x-0.5">
+                    ›
+                  </span>
+
+                  <span>
+                    Vision & System
+                  </span>
                 </Link>
               </li>
+
               <li>
-                <a href="mailto:Novaveytech1@gmail.com" className="text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5 group">
-                  <span className="text-blue-600 group-hover:translate-x-0.5 transition-transform shrink-0">›</span> Direct Contact
+                <a
+                  href="mailto:Novaveytech1@gmail.com"
+                  className="group flex items-center gap-2 text-slate-600 transition hover:text-slate-900"
+                >
+                  <span className="text-blue-600 transition-transform group-hover:translate-x-0.5">
+                    ›
+                  </span>
+
+                  <span>
+                    Direct Contact
+                  </span>
                 </a>
               </li>
+
             </ul>
           </div>
 
-          {/* Secure Connect Column */}
-          <div className="space-y-4">
+          {/* =================================================
+              CONNECT
+          ================================================= */}
+          <div className="col-span-2 space-y-4 lg:col-span-1">
+
             <h4 className="text-xs font-mono font-bold uppercase tracking-widest text-blue-600">
               // Connect
             </h4>
-            <div className="flex flex-col space-y-3">
+
+            <div className="flex flex-col gap-3">
+
+              {/* Email */}
               <a
                 href="mailto:Novaveytech1@gmail.com"
-                className="inline-flex items-center gap-2 text-xs font-mono text-slate-700 hover:text-slate-900 transition bg-slate-50 border border-slate-200 px-3.5 py-2.5 rounded-xl w-fit shadow-xs truncate max-w-full"
+                className="inline-flex w-fit max-w-full items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-mono text-slate-700 shadow-sm transition-all duration-300 hover:border-blue-500/50 hover:bg-blue-50 hover:text-slate-900"
               >
-                <Mail size={14} className="text-blue-600 shrink-0" />
-                <span className="truncate">Novaveytech1@gmail.com</span>
+                <Mail
+                  size={14}
+                  className="shrink-0 text-blue-600"
+                />
+
+                <span className="truncate">
+                  Novaveytech1@gmail.com
+                </span>
               </a>
 
-              <div className="flex items-center gap-2 pt-2">
+              {/* =================================================
+                  SOCIAL BUTTONS
+                  SAME DESIGN / SAME COLORS
+              ================================================= */}
+              <div className="flex items-center gap-2 pt-1">
+
+                {/* LinkedIn */}
                 <a
                   href="https://www.linkedin.com/in/malaika-aamir-50248a294"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn Profile"
-                  className="h-9 w-9 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center text-slate-600 hover:text-slate-900 hover:border-blue-600/50 transition shadow-xs shrink-0"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 shadow-sm transition-all duration-300 hover:border-blue-500/50 hover:bg-blue-50 hover:text-blue-600 hover:shadow-md"
                 >
                   <Share2 size={16} />
                 </a>
+
+                {/* Instagram */}
                 <a
                   href="https://www.instagram.com/novaveytech"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Instagram Profile"
-                  className="h-9 w-9 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center text-slate-600 hover:text-slate-900 hover:border-blue-600/50 transition shadow-xs shrink-0"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 shadow-sm transition-all duration-300 hover:border-blue-500/50 hover:bg-blue-50 hover:text-blue-600 hover:shadow-md"
                 >
                   <Camera size={16} />
                 </a>
+
+                {/* WhatsApp */}
+                <button
+                  type="button"
+                  onClick={handleWhatsApp}
+                  aria-label="Contact NovaVey Tech on WhatsApp"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 shadow-sm transition-all duration-300 hover:border-blue-500/50 hover:bg-blue-50 hover:text-blue-600 hover:shadow-md"
+                >
+                  <MessageCircle size={16} />
+                </button>
+
               </div>
             </div>
           </div>
-
         </div>
 
-        {/* Footer Bottom Bar */}
-        <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-500 text-center sm:text-left">
+        {/* =====================================================
+            FOOTER BOTTOM BAR
+        ===================================================== */}
+        <div className="mt-8 flex flex-col gap-4 text-center font-mono text-[10px] text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:text-left sm:text-xs">
+
+          {/* Copyright */}
           <div>
             © {currentYear} NovaVey Tech. All rights reserved.
           </div>
-          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-3 text-[11px]">
-            <span className="flex items-center gap-1">
-              <ShieldCheck size={14} className="text-blue-600 shrink-0" /> Secure Node
+
+          {/* Status */}
+          <div className="flex flex-wrap items-center justify-center gap-3 sm:justify-end">
+
+            <span className="flex items-center gap-1.5">
+              <ShieldCheck
+                size={14}
+                className="shrink-0 text-blue-600"
+              />
+
+              Secure Node
             </span>
-            <span className="hidden sm:inline">•</span>
-            <span>Engineered with Precision</span>
+
+            <span className="hidden sm:inline">
+              •
+            </span>
+
+            <span>
+              Engineered with Precision
+            </span>
+
           </div>
         </div>
-
       </div>
     </footer>
   );
