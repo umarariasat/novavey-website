@@ -1,15 +1,11 @@
 import type { Metadata } from "next";
-import { Outfit, Pixelify_Sans } from "next/font/google";
+import { Outfit, Pixelify_Sans, Inter } from "next/font/google";
 import "./globals.css";
-
-import { Inter } from "next/font/google";
 
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
 });
-
-
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -36,18 +32,22 @@ export const metadata: Metadata = {
     "Digital Innovation",
     "AI",
   ],
+  icons: {
+    icon: "/novavey-favicon.ico?v=2",
+    shortcut: "/novavey-favicon.ico?v=2",
+    apple: "/novavey-favicon.ico?v=2",
+  },
 };
-
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
- <html
-  lang="en"
-  className={`${inter.variable} ${outfit.variable}`}
->
+    <html
+      lang="en"
+      className={`${inter.variable} ${outfit.variable} ${pixel.variable}`}
+    >
       <body className="min-h-full bg-[#020617] text-white font-(--font-outfit)">
         {children}
       </body>
